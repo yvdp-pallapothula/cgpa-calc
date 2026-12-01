@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGUKT MME CGPA Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #292542;
+
+  background:
+    radial-gradient(circle at 8% 18%, #f4b5e8 0, transparent 27%),
+    radial-gradient(circle at 92% 12%, #a9e8e5 0, transparent 28%),
+    radial-gradient(circle at 82% 88%, #ffc98e 0, transparent 26%),
+    linear-gradient(135deg, #e7defb, #dcecf8 55%, #f8e5f1);
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.48);
+  border: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 18px 55px rgba(67,54,115,.13);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.college {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+.dept {
+  font-size: 12px;
+  color: #7659bd;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid white;
+  background: rgba(255,255,255,.8);
+  font-size: 13px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #9274cf;
+}
+
+label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #777b96;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.field {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid white;
+}
+
+.semesters {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.sem {
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid white;
+  background: rgba(255,255,255,.7);
+  cursor: pointer;
+  color: #666783;
+  font-weight: bold;
+}
+
+.sem.active {
+  background: linear-gradient(135deg,#8765df,#4dc9bd);
+  color: white;
+}
+
+.sem-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sem-title h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.credit-total {
+  color: #7659bd;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.table {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,.55);
+  border: 1px solid white;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 75px 110px;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #e9e5f2;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.head {
+  background: rgba(255,255,255,.7);
+  color: #777b96;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.subject {
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.code {
+  font-size: 10px;
+  color: #85869b;
+  margin-top: 4px;
+}
+
+.credit {
+  text-align: center;
+  font-size: 12px;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+button.calculate {
+  border: none;
+  padding: 14px 28px;
+  border-radius: 13px;
+  background: linear-gradient(120deg,#7656c9,#a27cde);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 9px 20px #8062c744;
+}
+
+.result {
+  display: none;
+  text-align: center;
+  max-width: 450px;
+  margin: 22px auto 0;
+  padding: 25px;
+  border-radius: 20px;
+  background: linear-gradient(120deg,#ffffffd9,#e8fbf8d9);
+  border: 1px solid white;
+}
+
+.result.show {
+  display: block;
+}
+
+.greeting {
+  font-size: 19px;
+  font-weight: bold;
+  color: #6550a2;
+}
+
+.cgpa {
+  font-size: 48px;
+  font-weight: 900;
+  color: #7153bc;
+  margin-top: 6px;
+}
+
+.cgpa-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #777b96;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  font-size: 10px;
+  color: #85879b;
+  margin-top: 20px;
+}
+
+@media(max-width:650px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .semesters {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .row {
+    grid-template-columns: minmax(0,1fr) 45px 88px;
+    gap: 6px;
+    padding: 10px 7px;
+  }
+
+  .subject {
+    font-size: 11px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .container {
+    box-shadow: none;
+    border: none;
+    background: white;
+  }
+
+  .top, .semesters, .actions {
+    display: none;
+  }
+
+  .result.show {
+    display: block;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="college">
+    RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES<br>
+    ANDHRA PRADESH
+  </div>
+
+  <div class="dept">
+    DEPARTMENT OF METALLURGICAL AND MATERIALS ENGINEERING
+  </div>
+
+  <h1>CGPA CALCULATOR</h1>
+</header>
+
+<div class="top">
+
+  <div class="field">
+    <label>STUDENT NAME</label>
+    <input id="studentName" placeholder="Enter your name">
+  </div>
+
+  <div class="field">
+    <label>SELECT SEMESTER</label>
+    <select id="semesterSelect"
+      onchange="selectSemester(Number(this.value))">
+    </select>
+  </div>
+
+</div>
+
+<div class="semesters" id="semesterButtons"></div>
+
+<div class="sem-title">
+  <h2 id="semesterTitle"></h2>
+  <span class="credit-total" id="creditTotal"></span>
+</div>
+
+<div class="table">
+
+  <div class="row head">
+    <div>SUBJECT</div>
+    <div style="text-align:center">CREDITS</div>
+    <div>MARKS</div>
+  </div>
+
+  <div id="subjectRows"></div>
+
+</div>
+
+<div class="actions">
+  <button class="calculate" onclick="calculateCGPA()">
+    GENERATE CGPA
+  </button>
+</div>
+
+<div class="result" id="result">
+  <div class="greeting" id="greeting"></div>
+  <div class="cgpa" id="cgpaValue"></div>
+  <div class="cgpa-label">CGPA</div>
+</div>
+
+<footer>
+  From 2024 Batch Onwards
+</footer>
+
+</div>
+
+<script>
+
+// SEMESTER SUBJECTS AND CREDITS
+
+const semesters = [
+
+{
+name:"I Year · I Semester",
+short:"I-I",
+subjects:[
+["Differential Equations and Multivariable Calculus","26MA1101",4],
+["Engineering Chemistry","26CY1104",3],
+["Engineering Graphics and Computer Drafting","26ES1114",2],
+["Engineering and Solid Mechanics","26ME1111",4],
+["Introduction to Materials Engineering","26MM1101",4],
+["English Language Communication Skills Lab-I","26EG1181",2.5],
+["Engineering Chemistry Laboratory","26CY1184",1.5],
+["Workshop Manufacturing Practices","26ME1186",1.5]
+]
+},
+
+{
+name:"I Year · II Semester",
+short:"I-II",
+subjects:[
+["Linear Algebra & Numerical Methods","26MA1201",4],
+["Engineering Physics: Optics and Quantum Mechanics","26PY1203",4],
+["Basic Electrical and Electronics Engineering","26EE1209",3],
+["Materials Thermodynamics","26MM1201",4],
+["Physical Metallurgy","26MM1202",4],
+["Engineering Physics Laboratory","26PY1283",1.5],
+["Basic Electrical & Electronics Engineering Laboratory","26EE1289",1.5],
+["Physical Metallurgy and Metallography Laboratory","26MM1281",1.5],
+["Indian Constitution","26HS1202",0]
+]
+},
+
+{
+name:"II Year · I Semester",
+short:"II-I",
+subjects:[
+["Mineral Processing and Extractive Metallurgy","26MM2101",4],
+["Transport Phenomena in Materials","26MM2102",4],
+["Mechanical Behaviour and Testing of Materials","26MM2103",4],
+["Polymers & Polymer Composites","26MM2104",4],
+["Programming and Data Structures","26CS1261",3],
+["Mineral Processing and Extractive Metallurgy Laboratory","26MM2181",1.5],
+["Mechanical Behaviour and Testing of Materials Laboratory","26MM2183",1.5],
+["Programming and Data Structures Laboratory","26CS1291",1.5],
+["Environmental Science","26BE2101",0]
+]
+},
+
+{
+name:"II Year · II Semester",
+short:"II-II",
+subjects:[
+["Phase Transformations and Heat Treatment","26MM2201",4],
+["Iron making Technology","26MM2202",3],
+["Metal Forming","26MM2203",4],
+["Corrosion and degradation of the materials","26MM2204",3],
+["Science and Technology of Ceramics","26MM2205",4],
+["Metal Forming Laboratory","26MM2281",1.5],
+["Corrosion and degradation of the materials Laboratory","26MM2282",1.5],
+["Phase Transformations and Heat Treatment Laboratory","26CS2302",1.5],
+["Gender sensitization","26HS2205",0]
+]
+},
+
+{
+name:"III Year · I Semester",
+short:"III-I",
+subjects:[
+["Materials Characterization","23MM3101",4],
+["Solidification Process and Casting","23MM3102",4],
+["Open Elective Course-1 (Entrepreneurship Education)","26YY31XX",3],
+["Semiconductor Materials and Technology","26MM3103",4],
+["Steel Making Technology","26MM3104",3],
+["Materials Characterization Laboratory","26MM3181",1.5],
+["Solidification Process and Casting Laboratory","26MM3182",1.5],
+["English Language Communication Skills Lab-II","26HS3182",1.5]
+]
+},
+
+{
+name:"III Year · II Semester",
+short:"III-II",
+subjects:[
+["Metal Joining and Non-Destructive Testing","26MM3201",4],
+["Computational Methods for Materials Engineering","26MM3202",4],
+["Non-Ferrous Extractive Metallurgy","26MM3203",4],
+["Managerial Economics and Financial Analysis","26BM3201",3],
+["Metal Joining and Non-Destructive Testing Lab","26MM3281",1.5],
+["Computational Materials Engineering Lab","26MM3282",1.5],
+["English Language Communication Skills Lab-III","26HS3283",1.5],
+["Minor Project","26MM3291",2]
+]
+},
+
+{
+name:"IV Year · I Semester",
+short:"IV-I",
+subjects:[
+["Professional Elective Course – 1","26MM41XX",3],
+["Professional Elective Course – 2","26MM41XX",3],
+["Open Elective Course – 2","26YY41XX",3],
+["Major Project – 1","26MM4191",5],
+["Aptitude and Reasoning","26HS4104",0]
+]
+},
+
+{
+name:"IV Year · II Semester",
+short:"IV-II",
+subjects:[
+["Professional Elective Course – 3","26MM42XX",3],
+["Open Elective Course – 3","26YY42XX",3],
+["Open Elective Course – 4","26YY42XX",3],
+["Indian Community Services","26HS4299",0],
+["Major Project – 2","26MM4291",5]
+]
+}
+
+];
+
+// CALCULATION DATA
+
+let active = 0;
+const marks = {};
+
+const gradePoints = {
+  EX:10,
+  A:9,
+  B:8,
+  C:7,
+  D:6,
+  E:5,
+  F:0
+};
+
+function storageKey(s,i) {
+  return s + "_" + i;
+}
+
+// AUTOMATIC GRADE
+
+function getGrade(mark) {
+
+  if(mark >= 90) return "EX";
+  if(mark >= 80) return "A";
+  if(mark >= 70) return "B";
+  if(mark >= 60) return "C";
+  if(mark >= 50) return "D";
+  if(mark >= 40) return "E";
+
+  return "F";
+}
+
+// INITIALIZE
+
+function init() {
+
+  const select =
+    document.getElementById("semesterSelect");
+
+  select.innerHTML = semesters.map((s,i) =>
+    `<option value="${i}">${s.name}</option>`
+  ).join("");
+
+  document.getElementById("semesterButtons").innerHTML =
+    semesters.map((s,i) =>
+      `<button class="sem" id="sem${i}"
+       onclick="selectSemester(${i})">${s.short}</button>`
+    ).join("");
+
+  renderSubjects();
+}
+
+// SEMESTER SELECTION
+
+function selectSemester(i) {
+
+  active = i;
+
+  document.getElementById("semesterSelect").value = i;
+
+  document.querySelectorAll(".sem").forEach((b,j) => {
+    b.classList.toggle("active",j === i);
+  });
+
+  renderSubjects();
+
+  document.getElementById("result")
+    .classList.remove("show");
+}
+
+// DISPLAY SUBJECTS
+
+function renderSubjects() {
+
+  const semester = semesters[active];
+
+  document.getElementById("semesterTitle")
+    .textContent = semester.name;
+
+  const totalCredits =
+    semester.subjects.reduce((sum,s) => sum + s[2],0);
+
+  document.getElementById("creditTotal")
+    .textContent = totalCredits + " Credits";
+
+  document.getElementById("subjectRows").innerHTML =
+    semester.subjects.map((sub,i) => `
+
+      <div class="row">
+
+        <div>
+          <div class="subject">${sub[0]}</div>
+          <div class="code">${sub[1]}</div>
+        </div>
+
+        <div class="credit">
+          ${sub[2] || "—"}
+        </div>
+
+        <div>
+          <input
+            type="number"
+            min="0"
+            max="100"
+            placeholder="Marks"
+            value="${marks[storageKey(active,i)] ?? ""}"
+            oninput="setMarks(${i},this.value)"
+          >
+        </div>
+
+      </div>
+
+    `).join("");
+}
+
+// SAVE MARKS
+
+function setMarks(i,value) {
+
+  const key = storageKey(active,i);
+
+  if(value === "") {
+    delete marks[key];
+    return;
+  }
+
+  const number = Number(value);
+
+  if(number < 0 || number > 100) return;
+
+  marks[key] = number;
+}
+
+// CALCULATE CGPA
+
+function calculateCGPA() {
+
+  let weighted = 0;
+  let totalCredits = 0;
+
+  semesters.forEach((semester,si) => {
+
+    semester.subjects.forEach((sub,i) => {
+
+      const mark = marks[storageKey(si,i)];
+
+      if(mark !== undefined && sub[2] > 0) {
+
+        const grade = getGrade(mark);
+
+        weighted += gradePoints[grade] * sub[2];
+
+        totalCredits += sub[2];
+
+      }
+
+    });
+
+  });
+
+  if(totalCredits === 0) {
+    alert("Please enter marks first.");
+    return;
+  }
+
+  const cgpa = weighted / totalCredits;
+
+  const name = document
+    .getElementById("studentName")
+    .value.trim();
+
+  let greeting;
+
+  if(cgpa >= 9) {
+    greeting = "Excellent" + (name ? ", " + name : "") + "!";
+  }
+
+  else if(cgpa >= 8) {
+    greeting = "Very Good" + (name ? ", " + name : "") + "!";
+  }
+
+  else if(cgpa >= 7) {
+    greeting = "Better improve next time" +
+      (name ? ", " + name : "") + ". All the best!";
+  }
+
+  else {
+    greeting = "Keep trying" +
+      (name ? ", " + name : "") + ". All the best!";
+  }
+
+  document.getElementById("greeting")
+    .textContent = greeting;
+
+  document.getElementById("cgpaValue")
+    .textContent = cgpa.toFixed(2);
+
+  document.getElementById("result")
+    .classList.add("show");
+
+}
+
+// START
+
+init();
+
+</script>
+</body>
+</html>
