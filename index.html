@@ -10,9 +10,7 @@
 * {
   box-sizing: border-box;
 }
-title{
-  background: box;
-}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -48,12 +46,6 @@ header {
   font-weight: bold;
   line-height: 1.6;
 }
-.semesters {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 10px;
-  margin-bottom: 22px;
-}
 
 .dept {
   font-size: 12px;
@@ -66,47 +58,7 @@ h1 {
   font-size: 34px;
   margin: 15px 0;
 }
-.title-box {
-    width: 100%;
-    max-width: 500px;
-    margin: 20px auto;
-    padding: 22px 15px;
-    text-align: center;
 
-    background: radial-gradient(circle at 8% 18%, #f4b5e8 0),
-    );
-
-    border: 1px solid rgba(234, 88, 12, 0.3);
-    border-radius: 20px;
-
-    box-shadow:
-        0 8px 25px rgba(234, 88, 12, 0.12),
-        inset 0 1px 5px rgba(255,255,255,0.8);
-}
-
-.title-box h1 {
-    margin: 0;
-    font-size: clamp(20px, 5vw, 28px);
-    font-weight: 800;
-    letter-spacing: 1px;
-
-    background: linear-gradient(
-        90deg,
-        #ea580c,
-        #dc2626
-    );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.title-box p {
-    margin: 8px 0 0;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #9a3412;
-}
 input, select {
   width: 100%;
   padding: 12px;
@@ -143,6 +95,12 @@ label {
   border: 1px solid white;
 }
 
+.semesters {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
 
 .sem {
   padding: 12px;
@@ -339,16 +297,24 @@ footer {
 <div class="container">
 
 <header>
-  <div class="title-box">
-    <h1>RGUKT-AP</h1>
-    <h3>METALLURGY & MATERIALS ENGINEERING</h3>
-    <h2>CGPA CAlC</h2>
-</div>
+  <div class="college">
+    RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES<br>
+    ANDHRA PRADESH
+  </div>
+
+  <div class="dept">
+    DEPARTMENT OF METALLURGICAL AND MATERIALS ENGINEERING
+  </div>
+
+  <h1>CGPA CALCULATOR</h1>
 </header>
 
 <div class="top">
 
-  
+  <div class="field">
+    <label>STUDENT NAME</label>
+    <input id="studentName" placeholder="Enter your name">
+  </div>
 
   <div class="field">
     <label>SELECT SEMESTER</label>
@@ -359,7 +325,7 @@ footer {
 
 </div>
 
-
+<div class="semesters" id="semesterButtons"></div>
 
 <div class="sem-title">
   <h2 id="semesterTitle"></h2>
@@ -375,7 +341,7 @@ footer {
   </div>
 
   <div id="subjectRows"></div>
-  <div class="semesters"></div>
+
 </div>
 
 <div class="actions">
