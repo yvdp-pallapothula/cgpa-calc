@@ -66,7 +66,51 @@ h1 {
   font-size: 34px;
   margin: 15px 0;
 }
+.title-box {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 22px 15px;
+    text-align: center;
 
+    background: linear-gradient(
+        135deg,
+        #fff7ed,
+        #ffedd5,
+        #fff1f2
+    );
+
+    border: 1px solid rgba(234, 88, 12, 0.3);
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(234, 88, 12, 0.12),
+        inset 0 1px 5px rgba(255,255,255,0.8);
+}
+
+.title-box h1 {
+    margin: 0;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #ea580c,
+        #dc2626
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.title-box p {
+    margin: 8px 0 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #9a3412;
+}
 input, select {
   width: 100%;
   padding: 12px;
@@ -299,16 +343,10 @@ footer {
 <div class="container">
 
 <header>
-  <div class="college">
-    RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES<br>
-    ANDHRA PRADESH
-  </div>
-
-  <div class="dept">
-    DEPARTMENT OF METALLURGICAL AND MATERIALS ENGINEERING
-  </div>
-
-  <h1>CGPA CALCULATOR</h1>
+  <div class="title-box">
+    <h1>MME CGPA CALCULATOR</h1>
+    <p>METALLURGY & MATERIALS ENGINEERING</p>
+</div>
 </header>
 
 <div class="top">
