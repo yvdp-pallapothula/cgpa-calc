@@ -46,6 +46,12 @@ header {
   font-weight: bold;
   line-height: 1.6;
 }
+.semesters {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
 
 .dept {
   font-size: 12px;
@@ -305,10 +311,7 @@ footer {
 
 <div class="top">
 
-  <div class="field">
-    <label>STUDENT NAME</label>
-    <input id="studentName" placeholder="Enter your name">
-  </div>
+  
 
   <div class="field">
     <label>SELECT SEMESTER</label>
@@ -319,7 +322,7 @@ footer {
 
 </div>
 
-<div class="semesters" id="semesterButtons"></div>
+
 
 <div class="sem-title">
   <h2 id="semesterTitle"></h2>
