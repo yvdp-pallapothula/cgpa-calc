@@ -1,699 +1,614 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RGUKT MME CGPA Calculator</title>
-
+<title>RGUKT - Andhra Pradesh | MME CGPA Calc</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  color: #292542;
-
-  background:
-    radial-gradient(circle at 8% 18%, #f4b5e8 0, transparent 27%),
-    radial-gradient(circle at 92% 12%, #a9e8e5 0, transparent 28%),
-    radial-gradient(circle at 82% 88%, #ffc98e 0, transparent 26%),
-    linear-gradient(135deg, #e7defb, #dcecf8 55%, #f8e5f1);
-}
-
-.container {
-  max-width: 1050px;
-  margin: auto;
-  padding: 28px;
-  border-radius: 28px;
-  background: rgba(255,255,255,0.48);
-  border: 1px solid rgba(255,255,255,0.8);
-  backdrop-filter: blur(22px);
-  box-shadow: 0 18px 55px rgba(67,54,115,.13);
-}
-
-header {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.college {
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 1.6;
-}
-
-.dept {
-  font-size: 12px;
-  color: #7659bd;
-  font-weight: bold;
-  margin-top: 5px;
-}
-
-h1 {
-  font-size: 34px;
-  margin: 15px 0;
-}
-
-input, select {
-  width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid white;
-  background: rgba(255,255,255,.8);
-  font-size: 13px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #9274cf;
-}
-
-label {
-  font-size: 11px;
-  font-weight: bold;
-  color: #777b96;
-  display: block;
-  margin-bottom: 7px;
-}
-
-.top {
-  display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.field {
-  padding: 14px;
-  border-radius: 16px;
-  background: rgba(255,255,255,.55);
-  border: 1px solid white;
-}
-
-.semesters {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.sem {
-  padding: 12px;
-  border-radius: 13px;
-  border: 1px solid white;
-  background: rgba(255,255,255,.7);
-  cursor: pointer;
-  color: #666783;
-  font-weight: bold;
-}
-
-.sem.active {
-  background: linear-gradient(135deg,#8765df,#4dc9bd);
-  color: white;
-}
-
-.sem-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.sem-title h2 {
-  font-size: 18px;
-  margin: 0;
-}
-
-.credit-total {
-  color: #7659bd;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.table {
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(255,255,255,.55);
-  border: 1px solid white;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 75px 110px;
-  gap: 10px;
-  align-items: center;
-  padding: 12px;
-  border-bottom: 1px solid #e9e5f2;
-}
-
-.row:last-child {
-  border-bottom: none;
-}
-
-.head {
-  background: rgba(255,255,255,.7);
-  color: #777b96;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.subject {
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 1.4;
-}
-
-.code {
-  font-size: 10px;
-  color: #85869b;
-  margin-top: 4px;
-}
-
-.credit {
-  text-align: center;
-  font-size: 12px;
-}
-
-.actions {
-  text-align: center;
-  margin-top: 20px;
-}
-
-button.calculate {
-  border: none;
-  padding: 14px 28px;
-  border-radius: 13px;
-  background: linear-gradient(120deg,#7656c9,#a27cde);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 9px 20px #8062c744;
-}
-
-.result {
-  display: none;
-  text-align: center;
-  max-width: 450px;
-  margin: 22px auto 0;
-  padding: 25px;
-  border-radius: 20px;
-  background: linear-gradient(120deg,#ffffffd9,#e8fbf8d9);
-  border: 1px solid white;
-}
-
-.result.show {
-  display: block;
-}
-
-.greeting {
-  font-size: 19px;
-  font-weight: bold;
-  color: #6550a2;
-}
-
-.cgpa {
-  font-size: 48px;
-  font-weight: 900;
-  color: #7153bc;
-  margin-top: 6px;
-}
-
-.cgpa-label {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #777b96;
-  font-weight: bold;
-}
-
-footer {
-  text-align: center;
-  font-size: 10px;
-  color: #85879b;
-  margin-top: 20px;
-}
-
-@media(max-width:650px) {
-  body {
-    padding: 10px;
+  * {
+    box-sizing: border-box;
   }
 
-  .container {
-    padding: 15px;
+  /* Hide number input arrows for cleaner UI */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
   }
 
-  .top {
-    grid-template-columns: 1fr;
+  @media print {
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .print-container {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+    }
   }
-
-  .semesters {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .row {
-    grid-template-columns: minmax(0,1fr) 45px 88px;
-    gap: 6px;
-    padding: 10px 7px;
-  }
-
-  .subject {
-    font-size: 11px;
-  }
-
-  h1 {
-    font-size: 28px;
-  }
-}
-
-@media print {
-  body {
-    background: white;
-    padding: 0;
-  }
-
-  .container {
-    box-shadow: none;
-    border: none;
-    background: white;
-  }
-
-  .top, .semesters, .actions {
-    display: none;
-  }
-
-  .result.show {
-    display: block;
-  }
-}
 </style>
 </head>
 
-<body>
+<body class="min-h-screen font-sans text-slate-800 antialiased bg-[#f5f6fa] py-6 px-3 sm:py-10 sm:px-6">
 
-<div class="container">
+  <!-- Main Content Wrapper -->
+  <main class="max-w-4xl mx-auto">
 
-<header>
-  <div class="college">
-    RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES<br>
-    ANDHRA PRADESH
-  </div>
+    <!-- Clean Unboxed Page Header -->
+    <header class="text-center mb-7 sm:mb-9">
+      <p class="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-indigo-800">
+        RGUKT - ANDHRA PRADESH
+      </p>
+      <p class="text-sm sm:text-base font-semibold tracking-wide uppercase text-teal-700 mt-1">
+        METALLURGY AND MATERIALS ENGINEERING
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-slate-900 mt-2">
+        CGPA CALC
+      </h1>
+      <div class="w-16 h-1 bg-indigo-700 rounded-full mx-auto mt-3"></div>
+    </header>
 
-  <div class="dept">
-    DEPARTMENT OF METALLURGICAL AND MATERIALS ENGINEERING
-  </div>
+    <!-- Custom Inline Alert / Toast Message Box -->
+    <div id="toastBox" role="alert" class="hidden mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-rose-800 flex items-center justify-between gap-3 no-print">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-600 text-white font-bold text-xs">!</span>
+        <span id="toastMessage">Please enter marks for at least one credit-bearing subject.</span>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-rose-600 hover:text-rose-900 text-xs font-semibold px-2 py-1 rounded hover:bg-rose-100 transition cursor-pointer">
+        Dismiss
+      </button>
+    </div>
 
-  <h1>CGPA CALCULATOR</h1>
-</header>
+    <!-- Main Calculator Sheet -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 print-container">
 
-<div class="top">
+      <!-- Top Controls: Student Name & Semester Dropdown -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6 no-print">
+        <!-- Student Name Field -->
+        <div class="md:col-span-7">
+          <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Student Name (Optional)
+          </label>
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Enter your name"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-600/15 outline-none transition"
+          />
+        </div>
 
-  <div class="field">
-    <label>STUDENT NAME</label>
-    <input id="studentName" placeholder="Enter your name">
-  </div>
+        <!-- Semester Selector Dropdown -->
+        <div class="md:col-span-5">
+          <label for="semesterSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Select Semester
+          </label>
+          <select
+            id="semesterSelect"
+            onchange="selectSemester(Number(this.value))"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-600/15 outline-none transition cursor-pointer"
+          ></select>
+        </div>
+      </section>
 
-  <div class="field">
-    <label>SELECT SEMESTER</label>
-    <select id="semesterSelect"
-      onchange="selectSemester(Number(this.value))">
-    </select>
-  </div>
+      <!-- Quick-Switch Semester Pills -->
+      <section class="mb-6 no-print" aria-label="Quick Semester Switcher">
+        <div id="semesterButtons" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+      </section>
 
-</div>
+      <!-- Active Semester Header Bar -->
+      <section class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
+        <div>
+          <h2 id="semesterTitle" class="text-base sm:text-xl font-bold text-slate-900"></h2>
+          <p class="text-xs text-slate-500 mt-0.5">Enter marks out of 100 to calculate grades &amp; SGPA</p>
+        </div>
 
-<div class="semesters" id="semesterButtons"></div>
+        <div class="flex items-center gap-2">
+          <!-- Live Semester SGPA Pill -->
+          <div id="liveSgpaBadge" class="rounded-lg bg-teal-50 border border-teal-200 px-3 py-1.5 text-xs font-bold text-teal-800">
+            SGPA: <span id="liveSgpaValue">—</span>
+          </div>
 
-<div class="sem-title">
-  <h2 id="semesterTitle"></h2>
-  <span class="credit-total" id="creditTotal"></span>
-</div>
+          <!-- Semester Total Credits Pill -->
+          <div class="rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-800">
+            <span id="creditTotal"></span>
+          </div>
+        </div>
+      </section>
 
-<div class="table">
+      <!-- Subjects & Marks Table -->
+      <section class="rounded-xl overflow-hidden border border-slate-200">
+        <!-- Table Header -->
+        <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-3.5 sm:px-5 py-3 bg-slate-100 border-b border-slate-200 text-slate-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+          <div class="col-span-6 sm:col-span-7">Subject &amp; Course Code</div>
+          <div class="col-span-2 text-center">Credits</div>
+          <div class="col-span-4 sm:col-span-3 text-center">Marks &amp; Grade</div>
+        </div>
 
-  <div class="row head">
-    <div>SUBJECT</div>
-    <div style="text-align:center">CREDITS</div>
-    <div>MARKS</div>
-  </div>
+        <!-- Dynamic Subject Rows -->
+        <div id="subjectRows" class="divide-y divide-slate-200 bg-white"></div>
+      </section>
 
-  <div id="subjectRows"></div>
+      <!-- Grade Scale Reference Strip -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-slate-600 no-print">
+        <span class="text-slate-400 font-semibold uppercase mr-1">Grades:</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">≥90: EX (10)</span>
+        <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">80–89: A (9)</span>
+        <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">70–79: B (8)</span>
+        <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">60–69: C (7)</span>
+        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">50–59: D (6)</span>
+        <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">40–49: E (5)</span>
+        <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200">&lt;40: F (0)</span>
+      </div>
 
-</div>
+      <!-- Action Buttons -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 no-print">
+        <button
+          type="button"
+          onclick="calculateCGPA()"
+          class="inline-flex items-center justify-center rounded-xl bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 px-7 py-3 text-sm font-bold tracking-wide text-white shadow-sm transition cursor-pointer"
+        >
+          GENERATE CGPA
+        </button>
 
-<div class="actions">
-  <button class="calculate" onclick="calculateCGPA()">
-    GENERATE CGPA
-  </button>
-</div>
+        <button
+          type="button"
+          onclick="resetCurrentSemester()"
+          class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition cursor-pointer"
+        >
+          Clear Semester
+        </button>
+      </div>
 
-<div class="result" id="result">
-  <div class="greeting" id="greeting"></div>
-  <div class="cgpa" id="cgpaValue"></div>
-  <div class="cgpa-label">CGPA</div>
-</div>
+      <!-- CGPA Result Card -->
+      <section id="result" class="hidden mt-7 max-w-md mx-auto rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6 text-center">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">
+          Overall Result
+        </p>
+        <div id="greeting" class="text-base sm:text-lg font-bold text-slate-800 mb-3"></div>
 
-<footer>
-  From 2024 Batch Onwards
-</footer>
+        <div class="inline-flex flex-col items-center justify-center bg-white border border-slate-200 rounded-2xl px-8 py-4 shadow-xs">
+          <div id="cgpaValue" class="text-4xl sm:text-5xl font-extrabold text-indigo-800"></div>
+          <div class="text-xs font-bold tracking-widest text-slate-500 uppercase mt-1">CGPA</div>
+        </div>
 
-</div>
+        <div id="resultMeta" class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-600"></div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-6 text-center text-xs text-slate-500">
+      From 2024 Batch Onwards
+    </footer>
+
+  </main>
 
 <script>
-
 // SEMESTER SUBJECTS AND CREDITS
-
 const semesters = [
-
-{
-name:"I Year · I Semester",
-short:"I-I",
-subjects:[
-["Differential Equations and Multivariable Calculus","26MA1101",4],
-["Engineering Chemistry","26CY1104",3],
-["Engineering Graphics and Computer Drafting","26ES1114",2],
-["Engineering and Solid Mechanics","26ME1111",4],
-["Introduction to Materials Engineering","26MM1101",4],
-["English Language Communication Skills Lab-I","26EG1181",2.5],
-["Engineering Chemistry Laboratory","26CY1184",1.5],
-["Workshop Manufacturing Practices","26ME1186",1.5]
-]
-},
-
-{
-name:"I Year · II Semester",
-short:"I-II",
-subjects:[
-["Linear Algebra & Numerical Methods","26MA1201",4],
-["Engineering Physics: Optics and Quantum Mechanics","26PY1203",4],
-["Basic Electrical and Electronics Engineering","26EE1209",3],
-["Materials Thermodynamics","26MM1201",4],
-["Physical Metallurgy","26MM1202",4],
-["Engineering Physics Laboratory","26PY1283",1.5],
-["Basic Electrical & Electronics Engineering Laboratory","26EE1289",1.5],
-["Physical Metallurgy and Metallography Laboratory","26MM1281",1.5],
-["Indian Constitution","26HS1202",0]
-]
-},
-
-{
-name:"II Year · I Semester",
-short:"II-I",
-subjects:[
-["Mineral Processing and Extractive Metallurgy","26MM2101",4],
-["Transport Phenomena in Materials","26MM2102",4],
-["Mechanical Behaviour and Testing of Materials","26MM2103",4],
-["Polymers & Polymer Composites","26MM2104",4],
-["Programming and Data Structures","26CS1261",3],
-["Mineral Processing and Extractive Metallurgy Laboratory","26MM2181",1.5],
-["Mechanical Behaviour and Testing of Materials Laboratory","26MM2183",1.5],
-["Programming and Data Structures Laboratory","26CS1291",1.5],
-["Environmental Science","26BE2101",0]
-]
-},
-
-{
-name:"II Year · II Semester",
-short:"II-II",
-subjects:[
-["Phase Transformations and Heat Treatment","26MM2201",4],
-["Iron making Technology","26MM2202",3],
-["Metal Forming","26MM2203",4],
-["Corrosion and degradation of the materials","26MM2204",3],
-["Science and Technology of Ceramics","26MM2205",4],
-["Metal Forming Laboratory","26MM2281",1.5],
-["Corrosion and degradation of the materials Laboratory","26MM2282",1.5],
-["Phase Transformations and Heat Treatment Laboratory","26CS2302",1.5],
-["Gender sensitization","26HS2205",0]
-]
-},
-
-{
-name:"III Year · I Semester",
-short:"III-I",
-subjects:[
-["Materials Characterization","23MM3101",4],
-["Solidification Process and Casting","23MM3102",4],
-["Open Elective Course-1 (Entrepreneurship Education)","26YY31XX",3],
-["Semiconductor Materials and Technology","26MM3103",4],
-["Steel Making Technology","26MM3104",3],
-["Materials Characterization Laboratory","26MM3181",1.5],
-["Solidification Process and Casting Laboratory","26MM3182",1.5],
-["English Language Communication Skills Lab-II","26HS3182",1.5]
-]
-},
-
-{
-name:"III Year · II Semester",
-short:"III-II",
-subjects:[
-["Metal Joining and Non-Destructive Testing","26MM3201",4],
-["Computational Methods for Materials Engineering","26MM3202",4],
-["Non-Ferrous Extractive Metallurgy","26MM3203",4],
-["Managerial Economics and Financial Analysis","26BM3201",3],
-["Metal Joining and Non-Destructive Testing Lab","26MM3281",1.5],
-["Computational Materials Engineering Lab","26MM3282",1.5],
-["English Language Communication Skills Lab-III","26HS3283",1.5],
-["Minor Project","26MM3291",2]
-]
-},
-
-{
-name:"IV Year · I Semester",
-short:"IV-I",
-subjects:[
-["Professional Elective Course – 1","26MM41XX",3],
-["Professional Elective Course – 2","26MM41XX",3],
-["Open Elective Course – 2","26YY41XX",3],
-["Major Project – 1","26MM4191",5],
-["Aptitude and Reasoning","26HS4104",0]
-]
-},
-
-{
-name:"IV Year · II Semester",
-short:"IV-II",
-subjects:[
-["Professional Elective Course – 3","26MM42XX",3],
-["Open Elective Course – 3","26YY42XX",3],
-["Open Elective Course – 4","26YY42XX",3],
-["Indian Community Services","26HS4299",0],
-["Major Project – 2","26MM4291",5]
-]
-}
-
+  {
+    name: "I Year · I Semester",
+    short: "I-I",
+    subjects: [
+      ["Differential Equations and Multivariable Calculus", "26MA1101", 4],
+      ["Engineering Chemistry", "26CY1104", 3],
+      ["Engineering Graphics and Computer Drafting", "26ES1114", 2],
+      ["Engineering and Solid Mechanics", "26ME1111", 4],
+      ["Introduction to Materials Engineering", "26MM1101", 4],
+      ["English Language Communication Skills Lab-I", "26EG1181", 2.5],
+      ["Engineering Chemistry Laboratory", "26CY1184", 1.5],
+      ["Workshop Manufacturing Practices", "26ME1186", 1.5]
+    ]
+  },
+  {
+    name: "I Year · II Semester",
+    short: "I-II",
+    subjects: [
+      ["Linear Algebra & Numerical Methods", "26MA1201", 4],
+      ["Engineering Physics: Optics and Quantum Mechanics", "26PY1203", 4],
+      ["Basic Electrical and Electronics Engineering", "26EE1209", 3],
+      ["Materials Thermodynamics", "26MM1201", 4],
+      ["Physical Metallurgy", "26MM1202", 4],
+      ["Engineering Physics Laboratory", "26PY1283", 1.5],
+      ["Basic Electrical & Electronics Engineering Laboratory", "26EE1289", 1.5],
+      ["Physical Metallurgy and Metallography Laboratory", "26MM1281", 1.5],
+      ["Indian Constitution", "26HS1202", 0]
+    ]
+  },
+  {
+    name: "II Year · I Semester",
+    short: "II-I",
+    subjects: [
+      ["Mineral Processing and Extractive Metallurgy", "26MM2101", 4],
+      ["Transport Phenomena in Materials", "26MM2102", 4],
+      ["Mechanical Behaviour and Testing of Materials", "26MM2103", 4],
+      ["Polymers & Polymer Composites", "26MM2104", 4],
+      ["Programming and Data Structures", "26CS1261", 3],
+      ["Mineral Processing and Extractive Metallurgy Laboratory", "26MM2181", 1.5],
+      ["Mechanical Behaviour and Testing of Materials Laboratory", "26MM2183", 1.5],
+      ["Programming and Data Structures Laboratory", "26CS1291", 1.5],
+      ["Environmental Science", "26BE2101", 0]
+    ]
+  },
+  {
+    name: "II Year · II Semester",
+    short: "II-II",
+    subjects: [
+      ["Phase Transformations and Heat Treatment", "26MM2201", 4],
+      ["Iron making Technology", "26MM2202", 3],
+      ["Metal Forming", "26MM2203", 4],
+      ["Corrosion and degradation of the materials", "26MM2204", 3],
+      ["Science and Technology of Ceramics", "26MM2205", 4],
+      ["Metal Forming Laboratory", "26MM2281", 1.5],
+      ["Corrosion and degradation of the materials Laboratory", "26MM2282", 1.5],
+      ["Phase Transformations and Heat Treatment Laboratory", "26CS2302", 1.5],
+      ["Gender sensitization", "26HS2205", 0]
+    ]
+  },
+  {
+    name: "III Year · I Semester",
+    short: "III-I",
+    subjects: [
+      ["Materials Characterization", "23MM3101", 4],
+      ["Solidification Process and Casting", "23MM3102", 4],
+      ["Open Elective Course-1 (Entrepreneurship Education)", "26YY31XX", 3],
+      ["Semiconductor Materials and Technology", "26MM3103", 4],
+      ["Steel Making Technology", "26MM3104", 3],
+      ["Materials Characterization Laboratory", "26MM3181", 1.5],
+      ["Solidification Process and Casting Laboratory", "26MM3182", 1.5],
+      ["English Language Communication Skills Lab-II", "26HS3182", 1.5]
+    ]
+  },
+  {
+    name: "III Year · II Semester",
+    short: "III-II",
+    subjects: [
+      ["Metal Joining and Non-Destructive Testing", "26MM3201", 4],
+      ["Computational Methods for Materials Engineering", "26MM3202", 4],
+      ["Non-Ferrous Extractive Metallurgy", "26MM3203", 4],
+      ["Managerial Economics and Financial Analysis", "26BM3201", 3],
+      ["Metal Joining and Non-Destructive Testing Lab", "26MM3281", 1.5],
+      ["Computational Materials Engineering Lab", "26MM3282", 1.5],
+      ["English Language Communication Skills Lab-III", "26HS3283", 1.5],
+      ["Minor Project", "26MM3291", 2]
+    ]
+  },
+  {
+    name: "IV Year · I Semester",
+    short: "IV-I",
+    subjects: [
+      ["Professional Elective Course – 1", "26MM41XX", 3],
+      ["Professional Elective Course – 2", "26MM41XX", 3],
+      ["Open Elective Course – 2", "26YY41XX", 3],
+      ["Major Project – 1", "26MM4191", 5],
+      ["Aptitude and Reasoning", "26HS4104", 0]
+    ]
+  },
+  {
+    name: "IV Year · II Semester",
+    short: "IV-II",
+    subjects: [
+      ["Professional Elective Course – 3", "26MM42XX", 3],
+      ["Open Elective Course – 3", "26YY42XX", 3],
+      ["Open Elective Course – 4", "26YY42XX", 3],
+      ["Indian Community Services", "26HS4299", 0],
+      ["Major Project – 2", "26MM4291", 5]
+    ]
+  }
 ];
 
 // CALCULATION DATA
-
 let active = 0;
 const marks = {};
 
 const gradePoints = {
-  EX:10,
-  A:9,
-  B:8,
-  C:7,
-  D:6,
-  E:5,
-  F:0
+  EX: 10,
+  A: 9,
+  B: 8,
+  C: 7,
+  D: 6,
+  E: 5,
+  F: 0
 };
 
-function storageKey(s,i) {
+const gradeStyles = {
+  EX: "bg-emerald-100 text-emerald-800 border-emerald-300",
+  A:  "bg-cyan-100 text-cyan-800 border-cyan-300",
+  B:  "bg-indigo-100 text-indigo-800 border-indigo-300",
+  C:  "bg-purple-100 text-purple-800 border-purple-300",
+  D:  "bg-amber-100 text-amber-800 border-amber-300",
+  E:  "bg-orange-100 text-orange-800 border-orange-300",
+  F:  "bg-rose-100 text-rose-800 border-rose-300"
+};
+
+function storageKey(s, i) {
   return s + "_" + i;
 }
 
-// AUTOMATIC GRADE
-
+// AUTOMATIC GRADE MAPPING
 function getGrade(mark) {
-
-  if(mark >= 90) return "EX";
-  if(mark >= 80) return "A";
-  if(mark >= 70) return "B";
-  if(mark >= 60) return "C";
-  if(mark >= 50) return "D";
-  if(mark >= 40) return "E";
-
+  if (mark >= 90) return "EX";
+  if (mark >= 80) return "A";
+  if (mark >= 70) return "B";
+  if (mark >= 60) return "C";
+  if (mark >= 50) return "D";
+  if (mark >= 40) return "E";
   return "F";
 }
 
-// INITIALIZE
+// INLINE TOAST HELPERS (NO ALERT())
+function showToast(msg) {
+  const box = document.getElementById("toastBox");
+  document.getElementById("toastMessage").textContent = msg;
+  box.classList.remove("hidden");
+}
 
+function hideToast() {
+  document.getElementById("toastBox").classList.add("hidden");
+}
+
+// INITIALIZE UI
 function init() {
-
-  const select =
-    document.getElementById("semesterSelect");
-
-  select.innerHTML = semesters.map((s,i) =>
+  const select = document.getElementById("semesterSelect");
+  select.innerHTML = semesters.map((s, i) =>
     `<option value="${i}">${s.name}</option>`
   ).join("");
 
-  document.getElementById("semesterButtons").innerHTML =
-    semesters.map((s,i) =>
-      `<button class="sem" id="sem${i}"
-       onclick="selectSemester(${i})">${s.short}</button>`
-    ).join("");
-
+  renderSemesterPills();
   renderSubjects();
+}
+
+// RENDER SEMESTER PILLS WITH COMPLETION DOTS
+function renderSemesterPills() {
+  const container = document.getElementById("semesterButtons");
+  container.innerHTML = semesters.map((s, i) => {
+    const isActive = i === active;
+    const hasMarks = s.subjects.some((_, idx) => marks[storageKey(i, idx)] !== undefined);
+
+    const activeClasses = "bg-indigo-700 text-white border-indigo-700 shadow-xs";
+    const inactiveClasses = "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
+
+    return `
+      <button
+        type="button"
+        id="sem${i}"
+        onclick="selectSemester(${i})"
+        class="relative py-2 px-2 rounded-lg border text-xs sm:text-sm font-bold transition cursor-pointer ${isActive ? activeClasses : inactiveClasses}"
+      >
+        ${s.short}
+        ${hasMarks ? `<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full ${isActive ? 'bg-amber-300' : 'bg-teal-600'}" title="Marks entered"></span>` : ""}
+      </button>
+    `;
+  }).join("");
 }
 
 // SEMESTER SELECTION
-
 function selectSemester(i) {
-
   active = i;
-
   document.getElementById("semesterSelect").value = i;
-
-  document.querySelectorAll(".sem").forEach((b,j) => {
-    b.classList.toggle("active",j === i);
-  });
-
+  renderSemesterPills();
   renderSubjects();
-
-  document.getElementById("result")
-    .classList.remove("show");
+  hideToast();
+  document.getElementById("result").classList.add("hidden");
 }
 
-// DISPLAY SUBJECTS
-
-function renderSubjects() {
-
+// UPDATE LIVE SGPA FOR ACTIVE SEMESTER
+function updateLiveSGPA() {
   const semester = semesters[active];
+  let weighted = 0;
+  let creditsCounted = 0;
 
-  document.getElementById("semesterTitle")
-    .textContent = semester.name;
+  semester.subjects.forEach((sub, i) => {
+    const mark = marks[storageKey(active, i)];
+    if (mark !== undefined && sub[2] > 0) {
+      const grade = getGrade(mark);
+      weighted += gradePoints[grade] * sub[2];
+      creditsCounted += sub[2];
+    }
+  });
 
-  const totalCredits =
-    semester.subjects.reduce((sum,s) => sum + s[2],0);
+  const sgpaEl = document.getElementById("liveSgpaValue");
+  if (creditsCounted > 0) {
+    sgpaEl.textContent = (weighted / creditsCounted).toFixed(2);
+  } else {
+    sgpaEl.textContent = "—";
+  }
+}
 
-  document.getElementById("creditTotal")
-    .textContent = totalCredits + " Credits";
+// DISPLAY SUBJECTS FOR ACTIVE SEMESTER
+function renderSubjects() {
+  const semester = semesters[active];
+  document.getElementById("semesterTitle").textContent = semester.name;
 
-  document.getElementById("subjectRows").innerHTML =
-    semester.subjects.map((sub,i) => `
+  const totalCredits = semester.subjects.reduce((sum, s) => sum + s[2], 0);
+  document.getElementById("creditTotal").textContent = totalCredits + " Credits";
 
-      <div class="row">
+  document.getElementById("subjectRows").innerHTML = semester.subjects.map((sub, i) => {
+    const savedVal = marks[storageKey(active, i)];
+    const hasVal = savedVal !== undefined;
+    const grade = hasVal ? getGrade(savedVal) : "";
+    const badgeClass = hasVal
+      ? gradeStyles[grade]
+      : "bg-slate-100 text-slate-400 border-slate-200";
 
-        <div>
-          <div class="subject">${sub[0]}</div>
-          <div class="code">${sub[1]}</div>
+    return `
+      <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-3.5 sm:px-5 py-3 hover:bg-slate-50/80 transition-colors">
+        <div class="col-span-6 sm:col-span-7 pr-1">
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">${sub[0]}</div>
+          <div class="mt-1 inline-flex items-center gap-1.5">
+            <span class="text-[11px] font-medium text-slate-500">
+              ${sub[1]}
+            </span>
+            ${sub[2] === 0 ? `<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold">Non-Credit</span>` : ""}
+          </div>
         </div>
 
-        <div class="credit">
-          ${sub[2] || "—"}
+        <div class="col-span-2 text-center">
+          <span class="inline-flex items-center justify-center min-w-[2rem] px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">
+            ${sub[2] || "0"}
+          </span>
         </div>
 
-        <div>
+        <div class="col-span-4 sm:col-span-3 flex items-center justify-end sm:justify-center gap-1.5 sm:gap-2">
           <input
             type="number"
+            inputmode="numeric"
             min="0"
             max="100"
             placeholder="Marks"
-            value="${marks[storageKey(active,i)] ?? ""}"
-            oninput="setMarks(${i},this.value)"
+            aria-label="Marks for ${sub[0]}"
+            value="${hasVal ? savedVal : ""}"
+            oninput="setMarks(${i}, this)"
+            class="w-16 sm:w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-center text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400 placeholder:font-normal focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15 outline-none transition"
           >
+          <span
+            id="gradeBadge_${i}"
+            class="w-9 sm:w-10 py-1.5 rounded-lg border text-center text-[11px] sm:text-xs font-bold transition-all ${badgeClass}"
+          >
+            ${hasVal ? grade : "—"}
+          </span>
         </div>
-
       </div>
+    `;
+  }).join("");
 
-    `).join("");
+  updateLiveSGPA();
 }
 
-// SAVE MARKS
+// SAVE MARKS & UPDATE LIVE GRADE BADGE
+function setMarks(i, inputEl) {
+  const key = storageKey(active, i);
+  const badge = document.getElementById(`gradeBadge_${i}`);
+  const raw = inputEl.value.trim();
 
-function setMarks(i,value) {
+  hideToast();
 
-  const key = storageKey(active,i);
-
-  if(value === "") {
+  if (raw === "") {
     delete marks[key];
+    badge.textContent = "—";
+    badge.className = "w-9 sm:w-10 py-1.5 rounded-lg border text-center text-[11px] sm:text-xs font-bold transition-all bg-slate-100 text-slate-400 border-slate-200";
+    updateLiveSGPA();
+    renderSemesterPills();
     return;
   }
 
-  const number = Number(value);
+  let number = Number(raw);
+  if (Number.isNaN(number)) return;
 
-  if(number < 0 || number > 100) return;
+  if (number > 100) {
+    number = 100;
+    inputEl.value = 100;
+  } else if (number < 0) {
+    number = 0;
+    inputEl.value = 0;
+  }
 
   marks[key] = number;
+  const grade = getGrade(number);
+  badge.textContent = grade;
+  badge.className = `w-9 sm:w-10 py-1.5 rounded-lg border text-center text-[11px] sm:text-xs font-bold transition-all ${gradeStyles[grade]}`;
+
+  updateLiveSGPA();
+  renderSemesterPills();
 }
 
-// CALCULATE CGPA
+// CLEAR CURRENT SEMESTER MARKS
+function resetCurrentSemester() {
+  const semester = semesters[active];
+  semester.subjects.forEach((_, i) => {
+    delete marks[storageKey(active, i)];
+  });
+  hideToast();
+  document.getElementById("result").classList.add("hidden");
+  renderSemesterPills();
+  renderSubjects();
+}
 
+// CALCULATE CUMULATIVE CGPA ACROSS ALL ENTERED SEMESTERS
 function calculateCGPA() {
-
   let weighted = 0;
   let totalCredits = 0;
+  let semestersCounted = 0;
 
-  semesters.forEach((semester,si) => {
+  semesters.forEach((semester, si) => {
+    let semHasValidSubject = false;
 
-    semester.subjects.forEach((sub,i) => {
-
-      const mark = marks[storageKey(si,i)];
-
-      if(mark !== undefined && sub[2] > 0) {
-
+    semester.subjects.forEach((sub, i) => {
+      const mark = marks[storageKey(si, i)];
+      if (mark !== undefined && sub[2] > 0) {
         const grade = getGrade(mark);
-
         weighted += gradePoints[grade] * sub[2];
-
         totalCredits += sub[2];
-
+        semHasValidSubject = true;
       }
-
     });
 
+    if (semHasValidSubject) {
+      semestersCounted++;
+    }
   });
 
-  if(totalCredits === 0) {
-    alert("Please enter marks first.");
+  if (totalCredits === 0) {
+    showToast("Please enter marks for at least one credit-bearing subject first.");
     return;
   }
 
-  const cgpa = weighted / totalCredits;
+  hideToast();
 
-  const name = document
-    .getElementById("studentName")
-    .value.trim();
+  const cgpa = weighted / totalCredits;
+  const name = document.getElementById("studentName").value.trim();
 
   let greeting;
-
-  if(cgpa >= 9) {
-    greeting = "Excellent" + (name ? ", " + name : "") + "!";
+  if (cgpa >= 9) {
+    greeting = "Outstanding performance" + (name ? ", " + name : "") + "!";
+  } else if (cgpa >= 8) {
+    greeting = "Very Good work" + (name ? ", " + name : "") + "!";
+  } else if (cgpa >= 7) {
+    greeting = "Good effort" + (name ? ", " + name : "") + "! Aim even higher next time.";
+  } else {
+    greeting = "Keep pushing forward" + (name ? ", " + name : "") + ". All the best!";
   }
 
-  else if(cgpa >= 8) {
-    greeting = "Very Good" + (name ? ", " + name : "") + "!";
-  }
+  document.getElementById("greeting").textContent = greeting;
+  document.getElementById("cgpaValue").textContent = cgpa.toFixed(2);
+  document.getElementById("resultMeta").innerHTML = `
+    <span class="px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200">
+      Credits Counted: ${totalCredits}
+    </span>
+    <span class="px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200">
+      Semesters Included: ${semestersCounted}
+    </span>
+  `;
 
-  else if(cgpa >= 7) {
-    greeting = "Better improve next time" +
-      (name ? ", " + name : "") + ". All the best!";
-  }
-
-  else {
-    greeting = "Keep trying" +
-      (name ? ", " + name : "") + ". All the best!";
-  }
-
-  document.getElementById("greeting")
-    .textContent = greeting;
-
-  document.getElementById("cgpaValue")
-    .textContent = cgpa.toFixed(2);
-
-  document.getElementById("result")
-    .classList.add("show");
-
+  const resultEl = document.getElementById("result");
+  resultEl.classList.remove("hidden");
+  resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// START
-
+// START APPLICATION
 init();
-
 </script>
 </body>
 </html>
