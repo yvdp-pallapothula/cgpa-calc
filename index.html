@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -62,7 +62,7 @@
         RGUKT - ANDHRA PRADESH
       </p>
       <p id="branchSubtitle" class="text-sm sm:text-base font-semibold tracking-wide uppercase text-teal-700 mt-1">
-        BACHELOR OF TECHNOLOGY 
+        BACHELOR OF TECHNOLOGY
       </p>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-slate-900 mt-2">
         CGPA CALC
@@ -109,14 +109,14 @@
             onchange="selectBranch(this.value)"
             class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-600/15 outline-none transition cursor-pointer"
           >
-            <option > Select your Branch</option>
-            <option value="CSE">CSE - Computer Science &amp; Engineering</option>
-            <option value="ECE">ECE - Electronics &amp; Communication</option>
-            <option value="EEE">EEE - Electrical &amp; Electronics</option>
-            <option value="ME">ME - Mechanical Engineering</option>
-            <option value="CHE">CHE - Chemical Engineering</option>
-            <option value="CE">CE - Civil Engineering</option>
-            <option value="MME" selected>MME - Metallurgy &amp; Materials</option>
+            <option value="" selected disabled>Select your branch</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="ME">ME</option>
+            <option value="CHE">CHE</option>
+            <option value="CE">CE</option>
+            <option value="MME">MME</option>
           </select>
         </div>
 
@@ -128,24 +128,26 @@
           <select
             id="semesterSelect"
             onchange="selectSemester(Number(this.value))"
+            disabled
             class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-600/15 outline-none transition cursor-pointer"
-          ></select>
+          >
+            <option value="0">Select branch first</option>
+          </select>
         </div>
       </section>
 
-      <!-- Coming Soon Placeholder (Shown for branches without semester data yet) -->
-      <section id="comingSoonBox" class="hidden py-14 px-4 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50/70 my-2">
-        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-lg">
-          ⏳
-        </div>
-        <h2 id="comingSoonBranch" class="text-lg sm:text-xl font-bold text-slate-800"></h2>
-        <p class="text-sm sm:text-base font-medium text-slate-500 mt-1">
-          Semester data will be updated soon
+      <!-- Placeholder / Coming Soon Box -->
+      <section id="comingSoonBox" class="py-14 px-4 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50/70 my-2">
+        <h2 id="comingSoonTitle" class="text-lg sm:text-xl font-bold text-slate-800">
+          No Branch Selected
+        </h2>
+        <p id="comingSoonMessage" class="text-sm sm:text-base font-medium text-slate-500 mt-1">
+          Please select your branch from the dropdown above to view semesters.
         </p>
       </section>
 
-      <!-- Active Calculator Workspace (Shown for MME & CHE) -->
-      <div id="calculatorWorkspace">
+      <!-- Active Calculator Workspace -->
+      <div id="calculatorWorkspace" class="hidden">
         <!-- Quick-Switch Semester Pills -->
         <section class="mb-6 no-print" aria-label="Quick Semester Switcher">
           <div id="semesterButtons" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
@@ -235,7 +237,7 @@
 
     <!-- Footer -->
     <footer class="mt-6 text-center text-xs text-slate-500">
-      From 2024 Batch Onwards
+      From 2024 / 2026 Batch Onwards
     </footer>
 
   </main>
@@ -487,9 +489,10 @@ const branchData = {
 };
 
 // CALCULATION STATE
-let currentBranch = "MME";
+let currentBranch = "";
+let semesters = [];
 let active = 0;
-const marks = {}; // Stored per branch, semester, and subject index
+const marks = {};
 
 const gradePoints = {
   EX: 10,
@@ -511,8 +514,8 @@ const gradeStyles = {
   F:  "bg-rose-100 text-rose-800 border-rose-300"
 };
 
-function storageKey(b, s, i) {
-  return `${b}_${s}_${i}`;
+function storageKey(s, i) {
+  return `${currentBranch}_${s}_${i}`;
 }
 
 // AUTOMATIC GRADE MAPPING
@@ -544,25 +547,39 @@ function selectBranch(branchCode) {
   hideToast();
   document.getElementById("result").classList.add("hidden");
 
-  // Update Subtitle Header
-  document.getElementById("branchSubtitle").textContent = branchNames[branchCode] || branchCode;
-  
-  const semesters = branchData[currentBranch];
+  const subtitleEl = document.getElementById("branchSubtitle");
   const semSelect = document.getElementById("semesterSelect");
   const workspace = document.getElementById("calculatorWorkspace");
   const comingSoonBox = document.getElementById("comingSoonBox");
+  const comingSoonTitle = document.getElementById("comingSoonTitle");
+  const comingSoonMessage = document.getElementById("comingSoonMessage");
 
-  if (!semesters) {
-    // Show "Semester data will be updated soon" for CSE, ECE, EEE, ME, CE
+  if (!branchCode) {
+    subtitleEl.textContent = "BACHELOR OF TECHNOLOGY";
     workspace.classList.add("hidden");
     comingSoonBox.classList.remove("hidden");
-    document.getElementById("comingSoonBranch").textContent = branchNames[branchCode];
-    semSelect.innerHTML = `<option value="0">Not Available Yet</option>`;
+    comingSoonTitle.textContent = "No Branch Selected";
+    comingSoonMessage.textContent = "Please select your branch from the dropdown above to view semesters.";
+    semSelect.innerHTML = `<option value="0">Select branch first</option>`;
     semSelect.disabled = true;
     return;
   }
 
-  // Enable workspace for MME & CHE
+  // Update subtitle only after a branch is selected
+  subtitleEl.textContent = branchNames[branchCode];
+
+  const data = branchData[currentBranch];
+  if (!data) {
+    workspace.classList.add("hidden");
+    comingSoonBox.classList.remove("hidden");
+    comingSoonTitle.textContent = branchNames[branchCode];
+    comingSoonMessage.textContent = "Semester data will be updated soon";
+    semSelect.innerHTML = `<option value="0">Not Available</option>`;
+    semSelect.disabled = true;
+    return;
+  }
+
+  semesters = data;
   comingSoonBox.classList.add("hidden");
   workspace.classList.remove("hidden");
   semSelect.disabled = false;
@@ -577,18 +594,15 @@ function selectBranch(branchCode) {
 
 // INITIALIZE UI
 function init() {
-  selectBranch(currentBranch);
+  selectBranch("");
 }
 
 // RENDER SEMESTER PILLS WITH COMPLETION DOTS
 function renderSemesterPills() {
-  const semesters = branchData[currentBranch];
-  if (!semesters) return;
-
   const container = document.getElementById("semesterButtons");
   container.innerHTML = semesters.map((s, i) => {
     const isActive = i === active;
-    const hasMarks = s.subjects.some((_, idx) => marks[storageKey(currentBranch, i, idx)] !== undefined);
+    const hasMarks = s.subjects.some((_, idx) => marks[storageKey(i, idx)] !== undefined);
 
     const activeClasses = "bg-indigo-700 text-white border-indigo-700 shadow-xs";
     const inactiveClasses = "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
@@ -619,15 +633,12 @@ function selectSemester(i) {
 
 // UPDATE LIVE SGPA FOR ACTIVE SEMESTER
 function updateLiveSGPA() {
-  const semesters = branchData[currentBranch];
-  if (!semesters) return;
-
   const semester = semesters[active];
   let weighted = 0;
   let creditsCounted = 0;
 
   semester.subjects.forEach((sub, i) => {
-    const mark = marks[storageKey(currentBranch, active, i)];
+    const mark = marks[storageKey(active, i)];
     if (mark !== undefined && sub[2] > 0) {
       const grade = getGrade(mark);
       weighted += gradePoints[grade] * sub[2];
@@ -636,18 +647,11 @@ function updateLiveSGPA() {
   });
 
   const sgpaEl = document.getElementById("liveSgpaValue");
-  if (creditsCounted > 0) {
-    sgpaEl.textContent = (weighted / creditsCounted).toFixed(2);
-  } else {
-    sgpaEl.textContent = "—";
-  }
+  sgpaEl.textContent = creditsCounted > 0 ? (weighted / creditsCounted).toFixed(2) : "—";
 }
 
 // DISPLAY SUBJECTS FOR ACTIVE SEMESTER
 function renderSubjects() {
-  const semesters = branchData[currentBranch];
-  if (!semesters) return;
-
   const semester = semesters[active];
   document.getElementById("semesterTitle").textContent = semester.name;
 
@@ -655,7 +659,7 @@ function renderSubjects() {
   document.getElementById("creditTotal").textContent = totalCredits + " Credits";
 
   document.getElementById("subjectRows").innerHTML = semester.subjects.map((sub, i) => {
-    const savedVal = marks[storageKey(currentBranch, active, i)];
+    const savedVal = marks[storageKey(active, i)];
     const hasVal = savedVal !== undefined;
     const grade = hasVal ? getGrade(savedVal) : "";
     const badgeClass = hasVal
@@ -708,7 +712,7 @@ function renderSubjects() {
 
 // SAVE MARKS & UPDATE LIVE GRADE BADGE
 function setMarks(i, inputEl) {
-  const key = storageKey(currentBranch, active, i);
+  const key = storageKey(active, i);
   const badge = document.getElementById(`gradeBadge_${i}`);
   const raw = inputEl.value.trim();
 
@@ -744,8 +748,7 @@ function setMarks(i, inputEl) {
 
 // CALCULATE OVERALL CGPA ACROSS ALL ENTERED SEMESTERS FOR ACTIVE BRANCH
 function calculateCGPA() {
-  const semesters = branchData[currentBranch];
-  if (!semesters) return;
+  if (!semesters.length) return;
 
   let totalWeighted = 0;
   let totalCredits = 0;
@@ -754,7 +757,7 @@ function calculateCGPA() {
   semesters.forEach((sem, sIdx) => {
     let semHasValidCreditSubject = false;
     sem.subjects.forEach((sub, subIdx) => {
-      const mark = marks[storageKey(currentBranch, sIdx, subIdx)];
+      const mark = marks[storageKey(sIdx, subIdx)];
       if (mark !== undefined && sub[2] > 0) {
         const grade = getGrade(mark);
         totalWeighted += gradePoints[grade] * sub[2];
@@ -790,11 +793,10 @@ function calculateCGPA() {
 
 // CLEAR MARKS FOR CURRENT SEMESTER ONLY
 function resetCurrentSemester() {
-  const semesters = branchData[currentBranch];
-  if (!semesters) return;
+  if (!semesters.length) return;
 
   semesters[active].subjects.forEach((_, i) => {
-    delete marks[storageKey(currentBranch, active, i)];
+    delete marks[storageKey(active, i)];
   });
 
   hideToast();
