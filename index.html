@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RGUKT - Andhra Pradesh | MME CGPA Calc</title>
+<title>RGUKT - Andhra Pradesh | CGPA Calc</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,8 +61,8 @@
       <p class="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-indigo-800">
         RGUKT - ANDHRA PRADESH
       </p>
-      <p class="text-sm sm:text-base font-semibold tracking-wide uppercase text-teal-700 mt-1">
-        METALLURGY AND MATERIALS ENGINEERING
+      <p id="branchSubtitle" class="text-sm sm:text-base font-semibold tracking-wide uppercase text-teal-700 mt-1">
+        BACHELOR OF TECHNOLOGY 
       </p>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-slate-900 mt-2">
         CGPA CALC
@@ -84,10 +84,10 @@
     <!-- Main Calculator Sheet -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-7 print-container">
 
-      <!-- Top Controls: Student Name & Semester Dropdown -->
+      <!-- Top Controls: Student Name, Branch & Semester Dropdown -->
       <section class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6 no-print">
         <!-- Student Name Field -->
-        <div class="md:col-span-7">
+        <div class="md:col-span-4">
           <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
             Student Name (Optional)
           </label>
@@ -99,8 +99,28 @@
           />
         </div>
 
+        <!-- Branch Selector Dropdown -->
+        <div class="md:col-span-4">
+          <label for="branchSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Select Branch
+          </label>
+          <select
+            id="branchSelect"
+            onchange="selectBranch(this.value)"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-600/15 outline-none transition cursor-pointer"
+          >
+            <option value="CSE">CSE - Computer Science &amp; Engineering</option>
+            <option value="ECE">ECE - Electronics &amp; Communication</option>
+            <option value="EEE">EEE - Electrical &amp; Electronics</option>
+            <option value="ME">ME - Mechanical Engineering</option>
+            <option value="CHE">CHE - Chemical Engineering</option>
+            <option value="CE">CE - Civil Engineering</option>
+            <option value="MME" selected>MME - Metallurgy &amp; Materials</option>
+          </select>
+        </div>
+
         <!-- Semester Selector Dropdown -->
-        <div class="md:col-span-5">
+        <div class="md:col-span-4">
           <label for="semesterSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
             Select Semester
           </label>
@@ -112,216 +132,363 @@
         </div>
       </section>
 
-      <!-- Quick-Switch Semester Pills -->
-      <section class="mb-6 no-print" aria-label="Quick Semester Switcher">
-        <div id="semesterButtons" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
-      </section>
-
-      <!-- Active Semester Header Bar -->
-      <section class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
-        <div>
-          <h2 id="semesterTitle" class="text-base sm:text-xl font-bold text-slate-900"></h2>
-          <p class="text-xs text-slate-500 mt-0.5">Enter marks out of 100 to calculate grades &amp; SGPA</p>
+      <!-- Coming Soon Placeholder (Shown for branches without semester data yet) -->
+      <section id="comingSoonBox" class="hidden py-14 px-4 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50/70 my-2">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-lg">
+          ⏳
         </div>
-
-        <div class="flex items-center gap-2">
-          <!-- Live Semester SGPA Pill -->
-          <div id="liveSgpaBadge" class="rounded-lg bg-teal-50 border border-teal-200 px-3 py-1.5 text-xs font-bold text-teal-800">
-            SGPA: <span id="liveSgpaValue">—</span>
-          </div>
-
-          <!-- Semester Total Credits Pill -->
-          <div class="rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-800">
-            <span id="creditTotal"></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Subjects & Marks Table -->
-      <section class="rounded-xl overflow-hidden border border-slate-200">
-        <!-- Table Header -->
-        <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-3.5 sm:px-5 py-3 bg-slate-100 border-b border-slate-200 text-slate-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-          <div class="col-span-6 sm:col-span-7">Subject &amp; Course Code</div>
-          <div class="col-span-2 text-center">Credits</div>
-          <div class="col-span-4 sm:col-span-3 text-center">Marks &amp; Grade</div>
-        </div>
-
-        <!-- Dynamic Subject Rows -->
-        <div id="subjectRows" class="divide-y divide-slate-200 bg-white"></div>
-      </section>
-
-      <!-- Grade Scale Reference Strip -->
-      <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-slate-600 no-print">
-        <span class="text-slate-400 font-semibold uppercase mr-1">Grades:</span>
-        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">≥90: EX (10)</span>
-        <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">80–89: A (9)</span>
-        <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">70–79: B (8)</span>
-        <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">60–69: C (7)</span>
-        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">50–59: D (6)</span>
-        <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">40–49: E (5)</span>
-        <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200">&lt;40: F (0)</span>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 no-print">
-        <button
-          type="button"
-          onclick="calculateCGPA()"
-          class="inline-flex items-center justify-center rounded-xl bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 px-7 py-3 text-sm font-bold tracking-wide text-white shadow-sm transition cursor-pointer"
-        >
-          GENERATE CGPA
-        </button>
-
-        <button
-          type="button"
-          onclick="resetCurrentSemester()"
-          class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition cursor-pointer"
-        >
-          Clear Semester
-        </button>
-      </div>
-
-      <!-- CGPA Result Card -->
-      <section id="result" class="hidden mt-7 max-w-md mx-auto rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6 text-center">
-        <p class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">
-          Overall Result
+        <h2 id="comingSoonBranch" class="text-lg sm:text-xl font-bold text-slate-800"></h2>
+        <p class="text-sm sm:text-base font-medium text-slate-500 mt-1">
+          Semester data will be updated soon
         </p>
-        <div id="greeting" class="text-base sm:text-lg font-bold text-slate-800 mb-3"></div>
+      </section>
 
-        <div class="inline-flex flex-col items-center justify-center bg-white border border-slate-200 rounded-2xl px-8 py-4 shadow-xs">
-          <div id="cgpaValue" class="text-4xl sm:text-5xl font-extrabold text-indigo-800"></div>
-          <div class="text-xs font-bold tracking-widest text-slate-500 uppercase mt-1">CGPA</div>
+      <!-- Active Calculator Workspace (Shown for MME & CHE) -->
+      <div id="calculatorWorkspace">
+        <!-- Quick-Switch Semester Pills -->
+        <section class="mb-6 no-print" aria-label="Quick Semester Switcher">
+          <div id="semesterButtons" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+        </section>
+
+        <!-- Active Semester Header Bar -->
+        <section class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
+          <div>
+            <h2 id="semesterTitle" class="text-base sm:text-xl font-bold text-slate-900"></h2>
+            <p class="text-xs text-slate-500 mt-0.5">Enter marks out of 100 to calculate grades &amp; SGPA</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Live Semester SGPA Pill -->
+            <div id="liveSgpaBadge" class="rounded-lg bg-teal-50 border border-teal-200 px-3 py-1.5 text-xs font-bold text-teal-800">
+              SGPA: <span id="liveSgpaValue">—</span>
+            </div>
+
+            <!-- Semester Total Credits Pill -->
+            <div class="rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-800">
+              <span id="creditTotal"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subjects & Marks Table -->
+        <section class="rounded-xl overflow-hidden border border-slate-200">
+          <!-- Table Header -->
+          <div class="grid grid-cols-12 gap-2 sm:gap-4 items-center px-3.5 sm:px-5 py-3 bg-slate-100 border-b border-slate-200 text-slate-600 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+            <div class="col-span-6 sm:col-span-7">Subject &amp; Course Code</div>
+            <div class="col-span-2 text-center">Credits</div>
+            <div class="col-span-4 sm:col-span-3 text-center">Marks &amp; Grade</div>
+          </div>
+
+          <!-- Dynamic Subject Rows -->
+          <div id="subjectRows" class="divide-y divide-slate-200 bg-white"></div>
+        </section>
+
+        <!-- Grade Scale Reference Strip -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-slate-600 no-print">
+          <span class="text-slate-400 font-semibold uppercase mr-1">Grades:</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">≥90: EX (10)</span>
+          <span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">80–89: A (9)</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">70–79: B (8)</span>
+          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">60–69: C (7)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">50–59: D (6)</span>
+          <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">40–49: E (5)</span>
+          <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200">&lt;40: F (0)</span>
         </div>
 
-        <div id="resultMeta" class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-600"></div>
-      </section>
+        <!-- Action Buttons -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3 no-print">
+          <button
+            type="button"
+            onclick="calculateCGPA()"
+            class="inline-flex items-center justify-center rounded-xl bg-indigo-700 hover:bg-indigo-800 active:bg-indigo-900 px-7 py-3 text-sm font-bold tracking-wide text-white shadow-sm transition cursor-pointer"
+          >
+            GENERATE CGPA
+          </button>
+
+          <button
+            type="button"
+            onclick="resetCurrentSemester()"
+            class="inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition cursor-pointer"
+          >
+            Clear Semester
+          </button>
+        </div>
+
+        <!-- CGPA Result Card -->
+        <section id="result" class="hidden mt-7 max-w-md mx-auto rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6 text-center">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">
+            Overall Result
+          </p>
+          <div id="greeting" class="text-base sm:text-lg font-bold text-slate-800 mb-3"></div>
+
+          <div class="inline-flex flex-col items-center justify-center bg-white border border-slate-200 rounded-2xl px-8 py-4 shadow-xs">
+            <div id="cgpaValue" class="text-4xl sm:text-5xl font-extrabold text-indigo-800"></div>
+            <div class="text-xs font-bold tracking-widest text-slate-500 uppercase mt-1">CGPA</div>
+          </div>
+
+          <div id="resultMeta" class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-600"></div>
+        </section>
+      </div>
 
     </div>
 
     <!-- Footer -->
     <footer class="mt-6 text-center text-xs text-slate-500">
-      From 2024 Batch Onwards
+      From 2024 / 2026 Batch Onwards
     </footer>
 
   </main>
 
 <script>
-// SEMESTER SUBJECTS AND CREDITS
-const semesters = [
-  {
-    name: "I Year · I Semester",
-    short: "I-I",
-    subjects: [
-      ["Differential Equations and Multivariable Calculus", "26MA1101", 4],
-      ["Engineering Chemistry", "26CY1104", 3],
-      ["Engineering Graphics and Computer Drafting", "26ES1114", 2],
-      ["Engineering and Solid Mechanics", "26ME1111", 4],
-      ["Introduction to Materials Engineering", "26MM1101", 4],
-      ["English Language Communication Skills Lab-I", "26EG1181", 2.5],
-      ["Engineering Chemistry Laboratory", "26CY1184", 1.5],
-      ["Workshop Manufacturing Practices", "26ME1186", 1.5]
-    ]
-  },
-  {
-    name: "I Year · II Semester",
-    short: "I-II",
-    subjects: [
-      ["Linear Algebra & Numerical Methods", "26MA1201", 4],
-      ["Engineering Physics: Optics and Quantum Mechanics", "26PY1203", 4],
-      ["Basic Electrical and Electronics Engineering", "26EE1209", 3],
-      ["Materials Thermodynamics", "26MM1201", 4],
-      ["Physical Metallurgy", "26MM1202", 4],
-      ["Engineering Physics Laboratory", "26PY1283", 1.5],
-      ["Basic Electrical & Electronics Engineering Laboratory", "26EE1289", 1.5],
-      ["Physical Metallurgy and Metallography Laboratory", "26MM1281", 1.5],
-      ["Indian Constitution", "26HS1202", 0]
-    ]
-  },
-  {
-    name: "II Year · I Semester",
-    short: "II-I",
-    subjects: [
-      ["Mineral Processing and Extractive Metallurgy", "26MM2101", 4],
-      ["Transport Phenomena in Materials", "26MM2102", 4],
-      ["Mechanical Behaviour and Testing of Materials", "26MM2103", 4],
-      ["Polymers & Polymer Composites", "26MM2104", 4],
-      ["Programming and Data Structures", "26CS1261", 3],
-      ["Mineral Processing and Extractive Metallurgy Laboratory", "26MM2181", 1.5],
-      ["Mechanical Behaviour and Testing of Materials Laboratory", "26MM2183", 1.5],
-      ["Programming and Data Structures Laboratory", "26CS1291", 1.5],
-      ["Environmental Science", "26BE2101", 0]
-    ]
-  },
-  {
-    name: "II Year · II Semester",
-    short: "II-II",
-    subjects: [
-      ["Phase Transformations and Heat Treatment", "26MM2201", 4],
-      ["Iron making Technology", "26MM2202", 3],
-      ["Metal Forming", "26MM2203", 4],
-      ["Corrosion and degradation of the materials", "26MM2204", 3],
-      ["Science and Technology of Ceramics", "26MM2205", 4],
-      ["Metal Forming Laboratory", "26MM2281", 1.5],
-      ["Corrosion and degradation of the materials Laboratory", "26MM2282", 1.5],
-      ["Phase Transformations and Heat Treatment Laboratory", "26CS2302", 1.5],
-      ["Gender sensitization", "26HS2205", 0]
-    ]
-  },
-  {
-    name: "III Year · I Semester",
-    short: "III-I",
-    subjects: [
-      ["Materials Characterization", "23MM3101", 4],
-      ["Solidification Process and Casting", "23MM3102", 4],
-      ["Open Elective Course-1 (Entrepreneurship Education)", "26YY31XX", 3],
-      ["Semiconductor Materials and Technology", "26MM3103", 4],
-      ["Steel Making Technology", "26MM3104", 3],
-      ["Materials Characterization Laboratory", "26MM3181", 1.5],
-      ["Solidification Process and Casting Laboratory", "26MM3182", 1.5],
-      ["English Language Communication Skills Lab-II", "26HS3182", 1.5]
-    ]
-  },
-  {
-    name: "III Year · II Semester",
-    short: "III-II",
-    subjects: [
-      ["Metal Joining and Non-Destructive Testing", "26MM3201", 4],
-      ["Computational Methods for Materials Engineering", "26MM3202", 4],
-      ["Non-Ferrous Extractive Metallurgy", "26MM3203", 4],
-      ["Managerial Economics and Financial Analysis", "26BM3201", 3],
-      ["Metal Joining and Non-Destructive Testing Lab", "26MM3281", 1.5],
-      ["Computational Materials Engineering Lab", "26MM3282", 1.5],
-      ["English Language Communication Skills Lab-III", "26HS3283", 1.5],
-      ["Minor Project", "26MM3291", 2]
-    ]
-  },
-  {
-    name: "IV Year · I Semester",
-    short: "IV-I",
-    subjects: [
-      ["Professional Elective Course – 1", "26MM41XX", 3],
-      ["Professional Elective Course – 2", "26MM41XX", 3],
-      ["Open Elective Course – 2", "26YY41XX", 3],
-      ["Major Project – 1", "26MM4191", 5],
-      ["Aptitude and Reasoning", "26HS4104", 0]
-    ]
-  },
-  {
-    name: "IV Year · II Semester",
-    short: "IV-II",
-    subjects: [
-      ["Professional Elective Course – 3", "26MM42XX", 3],
-      ["Open Elective Course – 3", "26YY42XX", 3],
-      ["Open Elective Course – 4", "26YY42XX", 3],
-      ["Indian Community Services", "26HS4299", 0],
-      ["Major Project – 2", "26MM4291", 5]
-    ]
-  }
-];
+// BRANCH FULL NAMES FOR HEADER DISPLAY
+const branchNames = {
+  CSE: "COMPUTER SCIENCE AND ENGINEERING",
+  ECE: "ELECTRONICS AND COMMUNICATION ENGINEERING",
+  EEE: "ELECTRICAL AND ELECTRONICS ENGINEERING",
+  ME:  "MECHANICAL ENGINEERING",
+  CHE: "CHEMICAL ENGINEERING",
+  CE:  "CIVIL ENGINEERING",
+  MME: "METALLURGY AND MATERIALS ENGINEERING"
+};
 
-// CALCULATION DATA
+// BRANCH-WISE SEMESTER SUBJECTS AND CREDITS
+const branchData = {
+  MME: [
+    {
+      name: "I Year · I Semester",
+      short: "I-I",
+      subjects: [
+        ["Differential Equations and Multivariable Calculus", "26MA1101", 4],
+        ["Engineering Chemistry", "26CY1104", 3],
+        ["Engineering Graphics and Computer Drafting", "26ES1114", 2],
+        ["Engineering and Solid Mechanics", "26ME1111", 4],
+        ["Introduction to Materials Engineering", "26MM1101", 4],
+        ["English Language Communication Skills Lab-I", "26EG1181", 2.5],
+        ["Engineering Chemistry Laboratory", "26CY1184", 1.5],
+        ["Workshop Manufacturing Practices", "26ME1186", 1.5]
+      ]
+    },
+    {
+      name: "I Year · II Semester",
+      short: "I-II",
+      subjects: [
+        ["Linear Algebra & Numerical Methods", "26MA1201", 4],
+        ["Engineering Physics: Optics and Quantum Mechanics", "26PY1203", 4],
+        ["Basic Electrical and Electronics Engineering", "26EE1209", 3],
+        ["Materials Thermodynamics", "26MM1201", 4],
+        ["Physical Metallurgy", "26MM1202", 4],
+        ["Engineering Physics Laboratory", "26PY1283", 1.5],
+        ["Basic Electrical & Electronics Engineering Laboratory", "26EE1289", 1.5],
+        ["Physical Metallurgy and Metallography Laboratory", "26MM1281", 1.5],
+        ["Indian Constitution", "26HS1202", 0]
+      ]
+    },
+    {
+      name: "II Year · I Semester",
+      short: "II-I",
+      subjects: [
+        ["Mineral Processing and Extractive Metallurgy", "26MM2101", 4],
+        ["Transport Phenomena in Materials", "26MM2102", 4],
+        ["Mechanical Behaviour and Testing of Materials", "26MM2103", 4],
+        ["Polymers & Polymer Composites", "26MM2104", 4],
+        ["Programming and Data Structures", "26CS1261", 3],
+        ["Mineral Processing and Extractive Metallurgy Laboratory", "26MM2181", 1.5],
+        ["Mechanical Behaviour and Testing of Materials Laboratory", "26MM2183", 1.5],
+        ["Programming and Data Structures Laboratory", "26CS1291", 1.5],
+        ["Environmental Science", "26BE2101", 0]
+      ]
+    },
+    {
+      name: "II Year · II Semester",
+      short: "II-II",
+      subjects: [
+        ["Phase Transformations and Heat Treatment", "26MM2201", 4],
+        ["Iron making Technology", "26MM2202", 3],
+        ["Metal Forming", "26MM2203", 4],
+        ["Corrosion and degradation of the materials", "26MM2204", 3],
+        ["Science and Technology of Ceramics", "26MM2205", 4],
+        ["Metal Forming Laboratory", "26MM2281", 1.5],
+        ["Corrosion and degradation of the materials Laboratory", "26MM2282", 1.5],
+        ["Phase Transformations and Heat Treatment Laboratory", "26CS2302", 1.5],
+        ["Gender sensitization", "26HS2205", 0]
+      ]
+    },
+    {
+      name: "III Year · I Semester",
+      short: "III-I",
+      subjects: [
+        ["Materials Characterization", "23MM3101", 4],
+        ["Solidification Process and Casting", "23MM3102", 4],
+        ["Open Elective Course-1 (Entrepreneurship Education)", "26YY31XX", 3],
+        ["Semiconductor Materials and Technology", "26MM3103", 4],
+        ["Steel Making Technology", "26MM3104", 3],
+        ["Materials Characterization Laboratory", "26MM3181", 1.5],
+        ["Solidification Process and Casting Laboratory", "26MM3182", 1.5],
+        ["English Language Communication Skills Lab-II", "26HS3182", 1.5]
+      ]
+    },
+    {
+      name: "III Year · II Semester",
+      short: "III-II",
+      subjects: [
+        ["Metal Joining and Non-Destructive Testing", "26MM3201", 4],
+        ["Computational Methods for Materials Engineering", "26MM3202", 4],
+        ["Non-Ferrous Extractive Metallurgy", "26MM3203", 4],
+        ["Managerial Economics and Financial Analysis", "26BM3201", 3],
+        ["Metal Joining and Non-Destructive Testing Lab", "26MM3281", 1.5],
+        ["Computational Materials Engineering Lab", "26MM3282", 1.5],
+        ["English Language Communication Skills Lab-III", "26HS3283", 1.5],
+        ["Minor Project", "26MM3291", 2]
+      ]
+    },
+    {
+      name: "IV Year · I Semester",
+      short: "IV-I",
+      subjects: [
+        ["Professional Elective Course – 1", "26MM41XX", 3],
+        ["Professional Elective Course – 2", "26MM41XX", 3],
+        ["Open Elective Course – 2", "26YY41XX", 3],
+        ["Major Project – 1", "26MM4191", 5],
+        ["Aptitude and Reasoning", "26HS4104", 0]
+      ]
+    },
+    {
+      name: "IV Year · II Semester",
+      short: "IV-II",
+      subjects: [
+        ["Professional Elective Course – 3", "26MM42XX", 3],
+        ["Open Elective Course – 3", "26YY42XX", 3],
+        ["Open Elective Course – 4", "26YY42XX", 3],
+        ["Indian Community Services", "26HS4299", 0],
+        ["Major Project – 2", "26MM4291", 5]
+      ]
+    }
+  ],
+
+  CHE: [
+    {
+      name: "I Year · I Semester",
+      short: "I-I",
+      subjects: [
+        ["Biology for Engineers", "26BE1102", 2],
+        ["Physical and Inorganic Chemistry", "26CY1101", 3],
+        ["Differential Equations and Multivariable Calculus", "26MA1101", 4],
+        ["Introduction to Artificial Intelligence and Machine Learning", "26CS1182", 2],
+        ["Engineering Physics for Quantum Technologies and Nanomaterials", "26PY1104", 4],
+        ["English Language Communication Skills Lab – I", "26EG1181", 2.5],
+        ["Workshop", "26ME1185", 1.5],
+        ["Physics Lab for Chemical Engineers", "26PY1184", 1.5],
+        ["Design Thinking and Idea Lab", "26ME1110", 2]
+      ]
+    },
+    {
+      name: "I Year · II Semester",
+      short: "I-II",
+      subjects: [
+        ["Organic and Analytical Chemistry", "26CY1201", 3],
+        ["Linear Algebra & Numerical Methods", "26MA1201", 4],
+        ["Engineering and Solid Mechanics", "26ME1211", 3],
+        ["Python for Data Science (AI & ML)", "26CS1211", 3],
+        ["Chemical Process Calculations", "26CH1201", 3],
+        ["Thermodynamics-I", "26CH1202", 4],
+        ["Python for Data Science (AI & ML)-Lab", "26CS1284", 1.5],
+        ["Chemistry Lab", "26CY1281", 1.5],
+        ["Environment Science", "26CH12XX", 0]
+      ]
+    },
+    {
+      name: "II Year · I Semester",
+      short: "II-I",
+      subjects: [
+        ["Transform Calculus", "26MA2103", 4],
+        ["Fluid Mechanics", "26CH2101", 4],
+        ["Mechanical Unit Operations", "26CH2102", 3],
+        ["Thermodynamics-II", "26CH2103", 4],
+        ["Managerial Economics and Financial Analysis", "26BM2101", 3],
+        ["Mechanical Unit Operations Lab", "26CH2182", 1.5],
+        ["Fluid Mechanics Lab", "26CH2181", 1.5],
+        ["IKS - Introduction to Ancient Indian Technology", "26HS2111", 0],
+        ["Indian Constitution", "26HS2102", 0],
+        ["Engineering Graphics and Computer Drafting", "26XX2181", 2.5]
+      ]
+    },
+    {
+      name: "II Year · II Semester",
+      short: "II-II",
+      subjects: [
+        ["Basic Electrical and Electronics Engineering", "26EE2243", 3],
+        ["Chemical Process Dynamics and Control", "26CH2201", 4],
+        ["Chemical Reaction Engineering-I", "26CH2202", 4],
+        ["Heat Transfer", "26CH2203", 4],
+        ["Mass Transfer Operations-I", "26CH2204", 4],
+        ["Material Science for Chemical Engineers", "26CH2205", 3],
+        ["Chemical Process Dynamics and Control Lab", "26CH2281", 1.5],
+        ["Heat Transfer Lab", "26CH2282", 1.5]
+      ]
+    },
+    {
+      name: "III Year · I Semester",
+      short: "III-I",
+      subjects: [
+        ["Chemical Reaction Engineering-II", "26CH3101", 4],
+        ["Chemical Technology", "26CH3102", 3],
+        ["Mass Transfer Operations-II", "26CH3103", 4],
+        ["Numerical Methods in Chemical Engineering", "26CH3104", 3],
+        ["Chemical Reaction Engineering Lab", "26CH3181", 1.5],
+        ["Mass Transfer Operations Lab", "26CH3182", 1.5],
+        ["Numerical Methods in Chemical Engineering Lab", "26CH3183", 1.5],
+        ["Employability Skills", "26EG31XX", 2],
+        ["Community Services", "26HS3199", 2]
+      ]
+    },
+    {
+      name: "III Year · II Semester",
+      short: "III-II",
+      subjects: [
+        ["Plant Design and Economics", "26CH3201", 3],
+        ["Process Equipment Design", "26CH3202", 3.5],
+        ["Transport Phenomena", "26CH3203", 4],
+        ["Professional Elective Course-1", "26CH32XX", 3],
+        ["Entrepreneurship Education Course (IGNITE)", "26XX32XX", 3],
+        ["Communicative Competence Lab", "26EG32XX", 2],
+        ["Aptitude and Reasoning", "26HS3204", 0]
+      ]
+    },
+    {
+      name: "IV Year · I Semester",
+      short: "IV-I",
+      subjects: [
+        ["Professional Elective Course-2", "26CH41XX", 3],
+        ["Professional Elective Course-3", "26CH41XX", 3],
+        ["Open Elective Course-2", "26XX41XX", 3],
+        ["Project", "26CH4192", 6],
+        ["Summer Internship", "26CH4191", 2]
+      ]
+    },
+    {
+      name: "IV Year · II Semester",
+      short: "IV-II",
+      subjects: [
+        ["Professional Elective Course-4", "26CH42XX", 3],
+        ["Professional Elective Course-5", "26CH42XX", 3],
+        ["Open Elective Course-3", "26XX42XX", 3],
+        ["Project and Internship", "26CH4293", 6]
+      ]
+    }
+  ],
+
+  // Remaining branches: Semester data will be updated soon
+  CSE: null,
+  ECE: null,
+  EEE: null,
+  ME:  null,
+  CE:  null
+};
+
+// CALCULATION STATE
+let currentBranch = "MME";
 let active = 0;
-const marks = {};
+const marks = {}; // Stored per branch, semester, and subject index
 
 const gradePoints = {
   EX: 10,
@@ -343,8 +510,8 @@ const gradeStyles = {
   F:  "bg-rose-100 text-rose-800 border-rose-300"
 };
 
-function storageKey(s, i) {
-  return s + "_" + i;
+function storageKey(b, s, i) {
+  return `${b}_${s}_${i}`;
 }
 
 // AUTOMATIC GRADE MAPPING
@@ -358,7 +525,7 @@ function getGrade(mark) {
   return "F";
 }
 
-// INLINE TOAST HELPERS (NO ALERT())
+// INLINE TOAST HELPERS
 function showToast(msg) {
   const box = document.getElementById("toastBox");
   document.getElementById("toastMessage").textContent = msg;
@@ -369,10 +536,37 @@ function hideToast() {
   document.getElementById("toastBox").classList.add("hidden");
 }
 
-// INITIALIZE UI
-function init() {
-  const select = document.getElementById("semesterSelect");
-  select.innerHTML = semesters.map((s, i) =>
+// BRANCH SELECTION HANDLER
+function selectBranch(branchCode) {
+  currentBranch = branchCode;
+  active = 0;
+  hideToast();
+  document.getElementById("result").classList.add("hidden");
+
+  // Update Subtitle Header
+  document.getElementById("branchSubtitle").textContent = branchNames[branchCode] || branchCode;
+
+  const semesters = branchData[currentBranch];
+  const semSelect = document.getElementById("semesterSelect");
+  const workspace = document.getElementById("calculatorWorkspace");
+  const comingSoonBox = document.getElementById("comingSoonBox");
+
+  if (!semesters) {
+    // Show "Semester data will be updated soon" for CSE, ECE, EEE, ME, CE
+    workspace.classList.add("hidden");
+    comingSoonBox.classList.remove("hidden");
+    document.getElementById("comingSoonBranch").textContent = branchNames[branchCode];
+    semSelect.innerHTML = `<option value="0">Not Available Yet</option>`;
+    semSelect.disabled = true;
+    return;
+  }
+
+  // Enable workspace for MME & CHE
+  comingSoonBox.classList.add("hidden");
+  workspace.classList.remove("hidden");
+  semSelect.disabled = false;
+
+  semSelect.innerHTML = semesters.map((s, i) =>
     `<option value="${i}">${s.name}</option>`
   ).join("");
 
@@ -380,12 +574,20 @@ function init() {
   renderSubjects();
 }
 
+// INITIALIZE UI
+function init() {
+  selectBranch(currentBranch);
+}
+
 // RENDER SEMESTER PILLS WITH COMPLETION DOTS
 function renderSemesterPills() {
+  const semesters = branchData[currentBranch];
+  if (!semesters) return;
+
   const container = document.getElementById("semesterButtons");
   container.innerHTML = semesters.map((s, i) => {
     const isActive = i === active;
-    const hasMarks = s.subjects.some((_, idx) => marks[storageKey(i, idx)] !== undefined);
+    const hasMarks = s.subjects.some((_, idx) => marks[storageKey(currentBranch, i, idx)] !== undefined);
 
     const activeClasses = "bg-indigo-700 text-white border-indigo-700 shadow-xs";
     const inactiveClasses = "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
@@ -416,12 +618,15 @@ function selectSemester(i) {
 
 // UPDATE LIVE SGPA FOR ACTIVE SEMESTER
 function updateLiveSGPA() {
+  const semesters = branchData[currentBranch];
+  if (!semesters) return;
+
   const semester = semesters[active];
   let weighted = 0;
   let creditsCounted = 0;
 
   semester.subjects.forEach((sub, i) => {
-    const mark = marks[storageKey(active, i)];
+    const mark = marks[storageKey(currentBranch, active, i)];
     if (mark !== undefined && sub[2] > 0) {
       const grade = getGrade(mark);
       weighted += gradePoints[grade] * sub[2];
@@ -439,6 +644,9 @@ function updateLiveSGPA() {
 
 // DISPLAY SUBJECTS FOR ACTIVE SEMESTER
 function renderSubjects() {
+  const semesters = branchData[currentBranch];
+  if (!semesters) return;
+
   const semester = semesters[active];
   document.getElementById("semesterTitle").textContent = semester.name;
 
@@ -446,7 +654,7 @@ function renderSubjects() {
   document.getElementById("creditTotal").textContent = totalCredits + " Credits";
 
   document.getElementById("subjectRows").innerHTML = semester.subjects.map((sub, i) => {
-    const savedVal = marks[storageKey(active, i)];
+    const savedVal = marks[storageKey(currentBranch, active, i)];
     const hasVal = savedVal !== undefined;
     const grade = hasVal ? getGrade(savedVal) : "";
     const badgeClass = hasVal
@@ -499,7 +707,7 @@ function renderSubjects() {
 
 // SAVE MARKS & UPDATE LIVE GRADE BADGE
 function setMarks(i, inputEl) {
-  const key = storageKey(active, i);
+  const key = storageKey(currentBranch, active, i);
   const badge = document.getElementById(`gradeBadge_${i}`);
   const raw = inputEl.value.trim();
 
@@ -509,105 +717,92 @@ function setMarks(i, inputEl) {
     delete marks[key];
     badge.textContent = "—";
     badge.className = "w-9 sm:w-10 py-1.5 rounded-lg border text-center text-[11px] sm:text-xs font-bold transition-all bg-slate-100 text-slate-400 border-slate-200";
-    updateLiveSGPA();
     renderSemesterPills();
+    updateLiveSGPA();
     return;
   }
 
-  let number = Number(raw);
-  if (Number.isNaN(number)) return;
-
-  if (number > 100) {
-    number = 100;
+  let val = Number(raw);
+  if (isNaN(val)) return;
+  if (val > 100) {
+    val = 100;
     inputEl.value = 100;
-  } else if (number < 0) {
-    number = 0;
+  } else if (val < 0) {
+    val = 0;
     inputEl.value = 0;
   }
 
-  marks[key] = number;
-  const grade = getGrade(number);
+  marks[key] = val;
+  const grade = getGrade(val);
   badge.textContent = grade;
   badge.className = `w-9 sm:w-10 py-1.5 rounded-lg border text-center text-[11px] sm:text-xs font-bold transition-all ${gradeStyles[grade]}`;
 
-  updateLiveSGPA();
   renderSemesterPills();
+  updateLiveSGPA();
 }
 
-// CLEAR CURRENT SEMESTER MARKS
-function resetCurrentSemester() {
-  const semester = semesters[active];
-  semester.subjects.forEach((_, i) => {
-    delete marks[storageKey(active, i)];
+// CALCULATE OVERALL CGPA ACROSS ALL ENTERED SEMESTERS FOR ACTIVE BRANCH
+function calculateCGPA() {
+  const semesters = branchData[currentBranch];
+  if (!semesters) return;
+
+  let totalWeighted = 0;
+  let totalCredits = 0;
+  let semsIncluded = 0;
+
+  semesters.forEach((sem, sIdx) => {
+    let semHasValidCreditSubject = false;
+    sem.subjects.forEach((sub, subIdx) => {
+      const mark = marks[storageKey(currentBranch, sIdx, subIdx)];
+      if (mark !== undefined && sub[2] > 0) {
+        const grade = getGrade(mark);
+        totalWeighted += gradePoints[grade] * sub[2];
+        totalCredits += sub[2];
+        semHasValidCreditSubject = true;
+      }
+    });
+    if (semHasValidCreditSubject) semsIncluded++;
   });
+
+  if (totalCredits === 0) {
+    showToast("Please enter marks for at least one credit-bearing subject.");
+    return;
+  }
+
+  const cgpa = (totalWeighted / totalCredits).toFixed(2);
+  const name = document.getElementById("studentName").value.trim();
+
+  document.getElementById("greeting").textContent = name
+    ? `${name} (${currentBranch})`
+    : `${currentBranch} Academic Performance`;
+
+  document.getElementById("cgpaValue").textContent = cgpa;
+  document.getElementById("resultMeta").innerHTML = `
+    <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200">Semesters Counted: ${semsIncluded}</span>
+    <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200">Total Credits: ${totalCredits}</span>
+  `;
+
+  const resultSection = document.getElementById("result");
+  resultSection.classList.remove("hidden");
+  resultSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// CLEAR MARKS FOR CURRENT SEMESTER ONLY
+function resetCurrentSemester() {
+  const semesters = branchData[currentBranch];
+  if (!semesters) return;
+
+  semesters[active].subjects.forEach((_, i) => {
+    delete marks[storageKey(currentBranch, active, i)];
+  });
+
   hideToast();
   document.getElementById("result").classList.add("hidden");
   renderSemesterPills();
   renderSubjects();
 }
 
-// CALCULATE CUMULATIVE CGPA ACROSS ALL ENTERED SEMESTERS
-function calculateCGPA() {
-  let weighted = 0;
-  let totalCredits = 0;
-  let semestersCounted = 0;
-
-  semesters.forEach((semester, si) => {
-    let semHasValidSubject = false;
-
-    semester.subjects.forEach((sub, i) => {
-      const mark = marks[storageKey(si, i)];
-      if (mark !== undefined && sub[2] > 0) {
-        const grade = getGrade(mark);
-        weighted += gradePoints[grade] * sub[2];
-        totalCredits += sub[2];
-        semHasValidSubject = true;
-      }
-    });
-
-    if (semHasValidSubject) {
-      semestersCounted++;
-    }
-  });
-
-  if (totalCredits === 0) {
-    showToast("Please enter marks for at least one credit-bearing subject first.");
-    return;
-  }
-
-  hideToast();
-
-  const cgpa = weighted / totalCredits;
-  const name = document.getElementById("studentName").value.trim();
-
-  let greeting;
-  if (cgpa >= 9) {
-    greeting = "Outstanding performance" + (name ? ", " + name : "") + "!";
-  } else if (cgpa >= 8) {
-    greeting = "Very Good work" + (name ? ", " + name : "") + "!";
-  } else if (cgpa >= 7) {
-    greeting = "Good effort" + (name ? ", " + name : "") + "! Aim even higher next time.";
-  } else {
-    greeting = "Keep pushing forward" + (name ? ", " + name : "") + ". All the best!";
-  }
-
-  document.getElementById("greeting").textContent = greeting;
-  document.getElementById("cgpaValue").textContent = cgpa.toFixed(2);
-  document.getElementById("resultMeta").innerHTML = `
-    <span class="px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200">
-      Credits Counted: ${totalCredits}
-    </span>
-    <span class="px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200">
-      Semesters Included: ${semestersCounted}
-    </span>
-  `;
-
-  const resultEl = document.getElementById("result");
-  resultEl.classList.remove("hidden");
-  resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-// START APPLICATION
+// Start App
 init();
 </script>
 </body>
