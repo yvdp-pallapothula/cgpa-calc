@@ -544,8 +544,7 @@ function selectBranch(branchCode) {
   document.getElementById("result").classList.add("hidden");
 
   // Update Subtitle Header
-  document.getElementById("branchSubtitle").textContent = branchNames[branchCode] || branchCode;
-
+  
   const semesters = branchData[currentBranch];
   const semSelect = document.getElementById("semesterSelect");
   const workspace = document.getElementById("calculatorWorkspace");
