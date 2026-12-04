@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -157,7 +157,7 @@
         <section class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-200">
           <div>
             <h2 id="semesterTitle" class="text-base sm:text-xl font-bold text-slate-900"></h2>
-            <p class="text-xs text-slate-500 mt-0.5">Enter marks out of 100 to calculate grades &amp; SGPA</p>
+            <p id="semesterNote" class="text-xs text-slate-500 mt-0.5">Enter marks out of 100 to calculate grades &amp; SGPA</p>
           </div>
 
           <div class="flex items-center gap-2">
@@ -480,12 +480,346 @@ const branchData = {
     }
   ],
 
+  ECE: [
+    {
+      name: "I Year · I Semester",
+      short: "I-I",
+      subjects: [
+        ["Differential Equations & Multivariable Calculus", "26MA1101", 4],
+        ["Engineering Physics", "26PY1101", 3],
+        ["Engineering Physics Lab", "23PY1181", 1.5],
+        ["Programming with Data Structures", "26CS1101", 4],
+        ["Programming with Data Structures Lab", "26CS1108", 1.5],
+        ["Circuits and Networks", "26EE11XX", 4],
+        ["Circuits and Networks Laboratory", "26EE11XX", 1.5],
+        ["Design Thinking", "26MEXX10", 1],
+        ["Indian Knowledge Systems", "26HSXXXX", 0],
+        ["Introduction to AI/ML", "26CS11XX", 2]
+      ]
+    },
+    {
+      name: "I Year · II Semester",
+      short: "I-II",
+      subjects: [
+        ["Matrix Algebra", "26MA1201", 4],
+        ["Electronic Devices & Circuits", "26EC1201", 4],
+        ["Electronic Devices Circuits Lab", "26EC1281", 1.5],
+        ["Digital Logic Design", "26CS1202", 4],
+        ["Digital Logic Design Lab", "26CS1282", 1.5],
+        ["Signals and Systems", "26EC1203", 4],
+        ["Introduction to Quantum Technologies", "26EC1204", 3],
+        ["English Communication Skills Lab-I", "26EG12XX", 2.5]
+      ]
+    },
+    {
+      name: "II Year · I Semester",
+      short: "II-I",
+      subjects: [
+        ["Probability & Stochastic Process", "26MA2101", 4],
+        ["Analog Electronic Circuits", "26EC2101", 4],
+        ["Analog Electronic Circuits Lab", "26EC2181", 1.5],
+        ["Digital Signal Processing", "26EC2102", 4],
+        ["Digital Signal Processing Lab", "26EC2182", 1.5],
+        ["Digital Systems Design", "26EC2103", 4],
+        ["Digital Systems Design Lab", "26EC2183", 1.5],
+        ["Control Systems", "26EE21XX", 4]
+      ]
+    },
+    {
+      name: "II Year · II Semester",
+      short: "II-II",
+      note: "Smart Systems Lab listed as 2 credits in first draft table and 1.5 credits in second draft table.",
+      subjects: [
+        ["Communication Systems", "26EC2201", 4],
+        ["Communication Systems Lab", "26EC2281", 1.5],
+        ["Electromagnetic Engineering", "26EC2202", 4],
+        ["Applied Electromagnetics Lab", "26EC2282", 1.5],
+        ["Linear Integrated Circuits (LIC)", "26EC2203", 4],
+        ["Linear Integrated Circuits Lab (LIC Lab)", "26EC2283", 1.5],
+        ["Embedded Systems Design", "26EC2204", 4],
+        ["Smart Systems Laboratory (AI + IoT + Embedded)", "26EC2284", 2]
+      ]
+    },
+    {
+      name: "III Year · I Semester",
+      short: "III-I",
+      subjects: [
+        ["Elective-1", "26EC31XX", 3],
+        ["Elective-2", "26EC31XX", 3],
+        ["Open Elective-1", "26XX31XX", 3],
+        ["Skill Course-I", "26EC3104", 3],
+        ["Mini Project-I", "26EC3191", 4],
+        ["Environmental Science", "26BE31XX", 0],
+        ["English-Language Communication Skills Lab-II", "26EG31XX", 1.5]
+      ]
+    },
+    {
+      name: "III Year · II Semester",
+      short: "III-II",
+      subjects: [
+        ["English-Language Communication Skills Lab-III", "26EG3283", 1.5],
+        ["Indian Constitution", "26HS32XX", 0],
+        ["Elective-3", "26EC32XX", 3],
+        ["Elective-4", "26EC32XX", 3],
+        ["Open Elective-2", "26XX32XX", 3],
+        ["Skill Course-2", "26XX32XX", 3],
+        ["Mini Project-II", "26EC3292", 4],
+        ["Career Development Course", "26HS32XX", 0]
+      ]
+    },
+    {
+      name: "IV Year · I Semester",
+      short: "IV-I",
+      subjects: [
+        ["Elective-5", "26EC41XX", 3],
+        ["Elective-6", "26EC41XX", 3],
+        ["Open Elective-3", "26XX41XX", 3],
+        ["Summer Internship Project", "26EC4192", 3],
+        ["Project-I", "26EC4193", 6]
+      ]
+    },
+    {
+      name: "IV Year · II Semester",
+      short: "IV-II",
+      subjects: [
+        ["Community Service", "26HS42XX", 2],
+        ["Elective-7", "26EC42XX", 3],
+        ["Open Elective-4", "26XX42XX", 3],
+        ["Project-II & Dissertation", "26EC4294", 6]
+      ]
+    }
+  ],
+
+  CSE: [
+    {
+      name: "I Year · I Semester",
+      short: "I-I",
+      subjects: [
+        ["Calculus & Linear Algebra", "26MA1102", 4],
+        ["Basic Electrical and Electronics Engg.", "26EC1143", 3],
+        ["Problem Solving and Programming Through C", "26CS1101", 4],
+        ["Communicative English Lab - I", "26EG1181", 1.5],
+        ["Basic Electrical and Electronics Engg. Lab", "26EC1144", 1.5],
+        ["Problem Solving and Programming Through C Lab", "26CS1181", 1.5],
+        ["Indian Constitution", "26HS1110", 0],
+        ["Design Thinking", "26ME1110", 2]
+      ]
+    },
+    {
+      name: "I Year · II Semester",
+      short: "I-II",
+      subjects: [
+        ["Discrete Mathematics", "26MA1202", 4],
+        ["Engineering Physics", "26PY1201", 4],
+        ["Object Oriented Programming through Java", "26CS1201", 4],
+        ["Data Structures", "26CS1202", 4],
+        ["Digital Logic Design", "26EC2109", 3],
+        ["Digital Logic Design Lab", "26EC2189", 1.5],
+        ["Object Oriented Programming through Java Lab", "26CS1281", 1.5],
+        ["Data Structures Lab", "26CS1282", 1.5],
+        ["Environmental Sciences", "26BE1201", 0]
+      ]
+    },
+    {
+      name: "II Year · I Semester",
+      short: "II-I",
+      subjects: [
+        ["Probability and Statistics", "26MA2102", 4],
+        ["Design & Analysis of Algorithms", "26CS2101", 4],
+        ["Computer Organization & Architecture", "26CS2102", 4],
+        ["Data Science with Python", "26CS2103", 3],
+        ["Formal Languages & Automata Theory", "26CS2104", 4],
+        ["Design & Analysis of Algorithms Lab", "26CS2181", 1.5],
+        ["Computer Organization & Architecture Lab", "26CS2182", 1.5],
+        ["Data Science with Python Lab", "26CS2183", 1.5],
+        ["Skill Development Course 1", "26MA3203", 1]
+      ]
+    },
+    {
+      name: "II Year · II Semester",
+      short: "II-II",
+      subjects: [
+        ["Operating System", "26CS2201", 3],
+        ["Database Management Systems", "26CS2202", 3],
+        ["Web Technologies", "26CS2203", 3],
+        ["AI tools and foundations of Cyber security", "26CS2204", 3],
+        ["Compiler Design", "26CS2205", 4],
+        ["Operating System Lab", "26CS2281", 1.5],
+        ["Database Management Systems Lab", "26CS2282", 1.5],
+        ["Web Technologies Lab", "26CS2283", 1.5],
+        ["Skill Development Course 2", "26MA2203", 1]
+      ]
+    },
+    {
+      name: "III Year · I Semester",
+      short: "III-I",
+      subjects: [
+        ["Introduction to Operation Research", "26HS3110", 3],
+        ["Computer Networks", "26CS3101", 3],
+        ["Software Engineering", "26CS3102", 3],
+        ["Machine Learning", "26CS3103", 4],
+        ["Elective-I", "26CS31XX", 3],
+        ["Computer Networks Lab", "26CS3181", 1.5],
+        ["Software Engineering Lab", "26CS3182", 1.5],
+        ["Machine Learning Lab", "26CS3183", 1.5],
+        ["Communicative English Lab - II", "26EG3182", 1.5],
+        ["Human Values and Ethics", "26HS3111", 0]
+      ]
+    },
+    {
+      name: "III Year · II Semester",
+      short: "III-II",
+      note: "Includes Summer Semester: Summer Internship (26CS3292, 3 credits).",
+      subjects: [
+        ["Cryptography and Networks Security", "26CS3201", 4],
+        ["Quantum Computing", "26CS3202", 4],
+        ["Artificial Intelligence", "26CS3203", 4],
+        ["Elective - II", "26CS32XX", 3],
+        ["Entrepreneurship Education Course (IGNITE)", "26HS3210", 3],
+        ["IKS - Introduction to Ancient Indian Technology", "26HS3211", 0],
+        ["Mini Project", "26CS3291", 3],
+        ["Summer Internship (Summer Semester)", "26CS3292", 3]
+      ]
+    },
+    {
+      name: "IV Year · I Semester",
+      short: "IV-I",
+      subjects: [
+        ["Elective - III", "26CS41XX", 3],
+        ["Elective - IV", "26CS41XX", 3],
+        ["Elective - V", "26CS41XX", 3],
+        ["Open Elective - I", "26CS41XX", 3],
+        ["Project-I", "26CS4193", 6]
+      ]
+    },
+    {
+      name: "IV Year · II Semester",
+      short: "IV-II",
+      subjects: [
+        ["Open Elective - II", "26CS42XX", 3],
+        ["Open Elective - III", "26CS42XX", 3],
+        ["Project-II", "26CS4294", 6],
+        ["Community Service", "26CS4299", 2]
+      ]
+    }
+  ],
+
+  CE: [
+    {
+      name: "I Year · I Semester",
+      short: "I-I",
+      subjects: [
+        ["Differential Equations and Multivariable Calculus", "CE-E1S1", 4],
+        ["Engineering Geology", "CE-E1S1", 3],
+        ["Engineering Graphics and Computer Aided Drafting", "CE-E1S1", 2.5],
+        ["Engineering Physics", "CE-E1S1", 3],
+        ["Engineering Workshop", "CE-E1S1", 1.5],
+        ["Environmental Science", "CE-E1S1", 0],
+        ["Introduction to Artificial Intelligence and Machine Learning", "CE-E1S1", 2],
+        ["English Language Communication Skills Lab-I", "CE-E1S1", 2.5]
+      ]
+    },
+    {
+      name: "I Year · II Semester",
+      short: "I-II",
+      subjects: [
+        ["Building Materials and Construction", "CE-E1S2", 3],
+        ["Civil Engineering Drawing", "CE-E1S2", 2.5],
+        ["Engineering Chemistry", "CE-E1S2", 3],
+        ["Engineering Mechanics", "CE-E1S2", 4],
+        ["Indian Constitution", "CE-E1S2", 0],
+        ["Linear Algebra and Numerical Methods", "CE-E1S2", 4],
+        ["Programming and Data Structures", "CE-E1S2", 3],
+        ["Programming and Data Structures Lab", "CE-E1S2", 1.5]
+      ]
+    },
+    {
+      name: "II Year · I Semester",
+      short: "II-I",
+      subjects: [
+        ["Concrete Technology", "CE-E2S1", 3],
+        ["Mechanics of Fluids", "CE-E2S1", 4],
+        ["Mechanics of Materials-I", "CE-E2S1", 3],
+        ["Surveying", "CE-E2S1", 4],
+        ["Design Thinking", "CE-E2S1", 1],
+        ["Water Resources Engineering", "CE-E2S1", 3],
+        ["Concrete Technology Lab", "CE-E2S1", 1.5],
+        ["Mechanics of Materials Lab", "CE-E2S1", 1.5],
+        ["Surveying Lab", "CE-E2S1", 1.5]
+      ]
+    },
+    {
+      name: "II Year · II Semester",
+      short: "II-II",
+      subjects: [
+        ["Environmental Engineering-I", "CE-E2S2", 3],
+        ["Hydraulics Engineering", "CE-E2S2", 3],
+        ["Mechanics of Materials-II", "CE-E2S2", 3],
+        ["Soil Mechanics", "CE-E2S2", 4],
+        ["Structural Analysis-I", "CE-E2S2", 3],
+        ["Introduction to Probability and Statistics", "CE-E2S2", 3],
+        ["Fluid Mechanics and Hydraulics Engineering Laboratory", "CE-E2S2", 1.5],
+        ["Soil Mechanics Lab", "CE-E2S2", 1.5]
+      ]
+    },
+    {
+      name: "III Year · I Semester",
+      short: "III-I",
+      subjects: [
+        ["Design of Reinforced concrete Structures", "CE-E3S1", 4],
+        ["Environmental Engineering-II", "CE-E3S1", 3],
+        ["Foundation Engineering", "CE-E3S1", 3],
+        ["Structural Analysis-II", "CE-E3S1", 3],
+        ["Transportation Engineering", "CE-E3S1", 4],
+        ["Environmental Engineering Lab", "CE-E3S1", 1.5],
+        ["Transportation Engineering Lab", "CE-E3S1", 1.5],
+        ["English Language Communication Skills Lab-II", "CE-E3S1", 1.5]
+      ]
+    },
+    {
+      name: "III Year · II Semester",
+      short: "III-II",
+      note: "Includes Summer Semester: Summer Internship (2 credits).",
+      subjects: [
+        ["AI & ML Applications in Civil Engineering", "CE-E3S2", 3],
+        ["Design of Steel Structures", "CE-E3S2", 4],
+        ["Estimation and Costing", "CE-E3S2", 4],
+        ["Elective Course-1/MOOCS-1", "CE-E3S2", 3],
+        ["Civil Engineering Software Practicum", "CE-E3S2", 2.5],
+        ["Entrepreneurship Education Course (IGNITE)", "CE-E3S2", 3],
+        ["English Language Communication Skills Lab-III", "CE-E3S2", 1.5],
+        ["Introduction to Ancient Indian Technology", "CE-E3S2", 0],
+        ["Summer Internship (Summer Semester)", "CE-SUM", 2]
+      ]
+    },
+    {
+      name: "IV Year · I Semester",
+      short: "IV-I",
+      note: "Total listed as 15.5 credits (16 in Chapter 1H summary table).",
+      subjects: [
+        ["Elective Course-2/MOOC-2", "CE-E4S1", 3],
+        ["Elective Course-3/MOOC-3", "CE-E4S1", 3],
+        ["Elective Course-4/MOOC-4", "CE-E4S1", 3],
+        ["Project-I/ Internship", "CE-E4S1", 5],
+        ["SEMINAR", "CE-E4S1", 1.5]
+      ]
+    },
+    {
+      name: "IV Year · II Semester",
+      short: "IV-II",
+      subjects: [
+        ["Elective Course-5/MOOC-5", "CE-E4S2", 3],
+        ["Elective Course-6/MOOC-6", "CE-E4S2", 3],
+        ["Elective Course-7/MOOC-7", "CE-E4S2", 3],
+        ["Project-II/Internship", "CE-E4S2", 5],
+        ["Community Service", "CE-E4S2", 2]
+      ]
+    }
+  ],
+
   // Remaining branches: Semester data will be updated soon
-  CSE: null,
-  ECE: null,
   EEE: null,
-  ME:  null,
-  CE:  null
+  ME:  null
 };
 
 // CALCULATION STATE
@@ -654,6 +988,9 @@ function updateLiveSGPA() {
 function renderSubjects() {
   const semester = semesters[active];
   document.getElementById("semesterTitle").textContent = semester.name;
+  document.getElementById("semesterNote").textContent = semester.note
+    ? `Enter marks out of 100 · ${semester.note}`
+    : "Enter marks out of 100 to calculate grades & SGPA";
 
   const totalCredits = semester.subjects.reduce((sum, s) => sum + s[2], 0);
   document.getElementById("creditTotal").textContent = totalCredits + " Credits";
