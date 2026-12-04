@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -230,6 +230,83 @@
           </div>
 
           <div id="resultMeta" class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-slate-600"></div>
+
+          <!-- Link Box After CGPA -->
+          <div class="mt-5 pt-4 border-t border-indigo-200/80 no-print">
+            <a
+              href="#allSemestersAvgBox"
+              onclick="toggleAllSemestersAvg(event)"
+              class="inline-flex items-center justify-center rounded-xl border border-indigo-300 bg-white hover:bg-indigo-100/70 px-4 py-2 text-xs font-bold text-indigo-800 transition cursor-pointer"
+            >
+              Average of All 8 Semesters CGPA →
+            </a>
+          </div>
+        </section>
+
+        <!-- 8 Semesters Separate Selector & B.Tech Average CGPA Box -->
+        <section id="allSemestersAvgBox" class="hidden mt-6 rounded-2xl border border-teal-200 bg-teal-50/40 p-5 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">
+                All 8 Semesters CGPA / SGPA Average
+              </h3>
+              <p class="text-xs text-slate-500">
+                Enter or adjust CGPA/SGPA for each semester (0–10) to compute B.Tech average CGPA
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="fillFromCalculatedSemesters()"
+              class="rounded-lg border border-teal-300 bg-white hover:bg-teal-100/60 px-3 py-1.5 text-xs font-semibold text-teal-800 transition cursor-pointer"
+            >
+              Auto-Fill Entered Marks SGPA
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem1" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 1 (E1-S1)</label>
+              <input id="avgSem1" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem2" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 2 (E1-S2)</label>
+              <input id="avgSem2" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem3" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 3 (E2-S1)</label>
+              <input id="avgSem3" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem4" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 4 (E2-S2)</label>
+              <input id="avgSem4" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem5" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 5 (E3-S1)</label>
+              <input id="avgSem5" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem6" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 6 (E3-S2)</label>
+              <input id="avgSem6" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem7" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 7 (E4-S1)</label>
+              <input id="avgSem7" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+              <label for="avgSem8" class="block text-[11px] font-bold text-slate-600 mb-1">Sem 8 (E4-S2)</label>
+              <input id="avgSem8" type="number" step="0.01" min="0" max="10" placeholder="0.00" oninput="computeBtechAverageCGPA()" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-center text-slate-800 outline-none focus:border-teal-600">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-teal-200 px-4 py-3">
+            <div class="text-xs font-semibold text-slate-600">
+              Semesters Entered: <span id="btechAvgCount" class="font-bold text-slate-800">0 / 8</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Average CGPA of B.Tech</div>
+              <div id="btechAverageValue" class="text-2xl font-extrabold text-teal-800">0.00</div>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -237,7 +314,7 @@
 
     <!-- Footer -->
     <footer class="mt-6 text-center text-xs text-slate-500">
-      From 2024 Batch Onwards
+      From 2024 / 2026 Batch Onwards
     </footer>
 
   </main>
@@ -817,9 +894,130 @@ const branchData = {
     }
   ],
 
+  ME: [
+    {
+      name: "I Year · I Semester",
+      short: "I-I",
+      subjects: [
+        ["Mathematics-I: Differential Equations and Multivariable Calculus", "26MA1101", 4],
+        ["Engineering Physics", "26PY1102", 4],
+        ["Basic Electrical and Electronics Engineering", "26EE1109", 3],
+        ["English Language Communication Skills Lab-I", "26EG1181", 2.5],
+        ["Engineering Physics Lab", "26PY1183", 1],
+        ["Basic Electrical and Electronics Engineering Lab", "26EE1189", 1.5],
+        ["Workshop Practice", "26ME1181", 1.5],
+        ["Programming and Data Structures", "26CSXX61", 3],
+        ["Programming and Data Structures Lab", "26CSXX91", 1.5]
+      ]
+    },
+    {
+      name: "I Year · II Semester",
+      short: "I-II",
+      subjects: [
+        ["Mathematics-II: Linear Algebra and Numerical Methods", "26MA1201", 4],
+        ["Engineering Mechanics", "26ME1213", 4],
+        ["Material Science and Metallurgy", "26ME1201", 3],
+        ["Engineering Drawing and Computer Drafting", "26ME1214", 2.5],
+        ["Material Science and Metallurgy Lab", "26ME1281", 1.5],
+        ["Environmental Science (Audit course)", "26BE1201", 0],
+        ["Introduction to AI & ML", "26CS1224", 2],
+        ["Design Thinking", "26MEXX10", 2],
+        ["Engineering Chemistry", "26BS1203", 3],
+        ["Engineering Chemistry Lab", "26BS1283", 1]
+      ]
+    },
+    {
+      name: "II Year · I Semester",
+      short: "II-I",
+      subjects: [
+        ["Mathematics-III: Transform Calculus and Complex Analysis", "26MA2104", 4],
+        ["Kinematics of Machinery", "26ME2101", 4],
+        ["Thermodynamics", "26ME2102", 4],
+        ["Mechanics of Solids", "26ME2103", 4],
+        ["Manufacturing Processes", "26ME2104", 3],
+        ["Mechanics of Solids Lab", "26ME2181", 1.5],
+        ["Computer Aided Machine Drawing", "26ME2105", 1.5],
+        ["Manufacturing Processes Lab", "26ME2182", 1.5],
+        ["Skill Course-1", "26ME2106", 1],
+        ["Introduction to Ancient Indian Technology (Audit course)", "26HS2101", 0]
+      ]
+    },
+    {
+      name: "II Year · II Semester",
+      short: "II-II",
+      note: "Followed by II Year Summer: Upskilling Training Programme (26ME2291, 0 credits).",
+      subjects: [
+        ["Design of Machine Elements", "26ME2201", 4],
+        ["Dynamics of Machinery", "26ME2202", 4],
+        ["Fluid Mechanics & Hydraulic Machinery", "26ME2203", 4],
+        ["Metal Cutting and Machine Tools", "26ME2204", 4],
+        ["Mathematics-IV: Introduction to Probability and Statistics", "26MA2201", 3],
+        ["Metal Cutting and Machine Tools Lab", "26ME2281", 1.5],
+        ["Fluid Mechanics & Hydraulic Machinery Lab", "26ME2282", 1.5],
+        ["Kinematics & Dynamics Simulation Lab", "26ME2283", 1.5],
+        ["Indian Constitution (Audit course)", "26HS2201", 0],
+        ["Skill Course-2", "26ME2205", 1]
+      ]
+    },
+    {
+      name: "III Year · I Semester",
+      short: "III-I",
+      subjects: [
+        ["Heat Transfer", "26ME3101", 4],
+        ["Applied Thermodynamics", "26ME3103", 4],
+        ["Metrology and Mechanical Measurements", "26ME3104", 3],
+        ["Metrology and Mechanical Measurements Lab", "26ME3181", 1.5],
+        ["Heat Transfer Lab", "26ME3182", 1.5],
+        ["Applied Thermodynamics Lab", "26ME3183", 1.5],
+        ["Campus Placement Training-I", "26HS3182", 1.5],
+        ["Industrial Engineering & Management", "26ME3102", 3],
+        ["Skill Course-3", "26ME3105", 1],
+        ["Quantum Computing Lab", "26XX3181", 1.5]
+      ]
+    },
+    {
+      name: "III Year · II Semester",
+      short: "III-II",
+      note: "Includes Summer Internship Project (26ME3291, 3 credits).",
+      subjects: [
+        ["Operations Research", "26ME3201", 3],
+        ["Finite Element Method", "26ME3202", 4],
+        ["CAD/CAM", "26ME3203", 4],
+        ["Applications of AI & ML in Mechanical Engineering", "26ME3224", 3],
+        ["Open Elective Course-1 (Entrepreneurship course)", "26XX32XX", 3],
+        ["CAD/CAM Lab", "26ME3281", 1.5],
+        ["CAE Lab", "26ME3282", 1.5],
+        ["Campus Placement Training-II", "26HS3283", 1.5],
+        ["Skill Course-4", "26ME3205", 1],
+        ["Mini Project", "26ME3291", 2],
+        ["Summer Internship Project", "26ME3291-SI", 3]
+      ]
+    },
+    {
+      name: "IV Year · I Semester",
+      short: "IV-I",
+      subjects: [
+        ["Professional Elective Course-1", "26ME41XX", 3],
+        ["Professional Elective Course-2", "26ME41XX", 3],
+        ["Open Elective Course-2", "26XX41XX", 3],
+        ["Project-1", "26ME4192", 4]
+      ]
+    },
+    {
+      name: "IV Year · II Semester",
+      short: "IV-II",
+      subjects: [
+        ["Professional Elective Course-3", "26ME42XX", 3],
+        ["Professional Elective Course-4", "26ME42XX", 3],
+        ["Open Elective Course-3", "26XX42XX", 3],
+        ["Community Service", "26ME42XX", 0],
+        ["Project-2", "26ME4293", 5]
+      ]
+    }
+  ],
+
   // Remaining branches: Semester data will be updated soon
-  EEE: null,
-  ME:  null
+  EEE: null
 };
 
 // CALCULATION STATE
@@ -880,6 +1078,7 @@ function selectBranch(branchCode) {
   active = 0;
   hideToast();
   document.getElementById("result").classList.add("hidden");
+  document.getElementById("allSemestersAvgBox").classList.add("hidden");
 
   const subtitleEl = document.getElementById("branchSubtitle");
   const semSelect = document.getElementById("semesterSelect");
@@ -1140,6 +1339,69 @@ function resetCurrentSemester() {
   document.getElementById("result").classList.add("hidden");
   renderSemesterPills();
   renderSubjects();
+}
+
+// TOGGLE 8-SEMESTER AVERAGE CGPA BOX
+function toggleAllSemestersAvg(event) {
+  event.preventDefault();
+  const box = document.getElementById("allSemestersAvgBox");
+  box.classList.toggle("hidden");
+  if (!box.classList.contains("hidden")) {
+    fillFromCalculatedSemesters();
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+// AUTO-FILL SGPA FROM ENTERED MARKS FOR EACH OF THE 8 SEMESTERS
+function fillFromCalculatedSemesters() {
+  for (let s = 0; s < 8; s++) {
+    const inputEl = document.getElementById(`avgSem${s + 1}`);
+    if (!inputEl || !semesters[s]) continue;
+
+    let weighted = 0;
+    let credits = 0;
+    semesters[s].subjects.forEach((sub, i) => {
+      const m = marks[storageKey(s, i)];
+      if (m !== undefined && sub[2] > 0) {
+        weighted += gradePoints[getGrade(m)] * sub[2];
+        credits += sub[2];
+      }
+    });
+
+    if (credits > 0) {
+      inputEl.value = (weighted / credits).toFixed(2);
+    }
+  }
+  computeBtechAverageCGPA();
+}
+
+// COMPUTE AVERAGE CGPA OF B.TECH FROM 8 SEMESTER INPUTS
+function computeBtechAverageCGPA() {
+  let sum = 0;
+  let count = 0;
+
+  for (let s = 1; s <= 8; s++) {
+    const el = document.getElementById(`avgSem${s}`);
+    if (!el) continue;
+    const raw = el.value.trim();
+    if (raw === "") continue;
+
+    let val = Number(raw);
+    if (isNaN(val)) continue;
+    if (val > 10) {
+      val = 10;
+      el.value = 10;
+    } else if (val < 0) {
+      val = 0;
+      el.value = 0;
+    }
+
+    sum += val;
+    count++;
+  }
+
+  document.getElementById("btechAvgCount").textContent = `${count} / 8`;
+  document.getElementById("btechAverageValue").textContent = count > 0 ? (sum / count).toFixed(2) : "0.00";
 }
 
 // Start App
